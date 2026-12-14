@@ -1,7 +1,7 @@
 """The rapidocr adapter on 3.x and on the legacy package, with fake modules.
 
 Fakes stand in for the engines so these run where neither is installed. The
-measurements behind the 3.x move are on https://github.com/thorwhalen/ocracy/issues/22.
+measurements behind the 3.x move are on https://github.com/addaix/ocracy/issues/22.
 """
 
 import sys

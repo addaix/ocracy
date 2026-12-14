@@ -2,7 +2,7 @@
 
 A fake ``paddleocr`` module stands in for the engine, so these run in CI where
 PaddlePaddle is not installed. The measurements behind the two backends are on
-https://github.com/thorwhalen/ocracy/issues/1.
+https://github.com/addaix/ocracy/issues/1.
 """
 
 import sys

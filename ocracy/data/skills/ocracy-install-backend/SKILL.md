@@ -80,7 +80,7 @@ ocracy.validate_adapter("rapidocr")  # end-to-end smoke test on a generated imag
 
 - **PaddleOCR** install fighting you? Use **`rapidocr`** — PP-OCR models via ONNX,
   no PaddlePaddle framework, CPU-only, trivial install, and the same PP-OCRv6
-  models ([#22](https://github.com/thorwhalen/ocracy/issues/22)). `req.alternative`
+  models ([#22](https://github.com/addaix/ocracy/issues/22)). `req.alternative`
   flags this automatically.
 - **EasyOCR / TrOCR / pix2tex** pull PyTorch (large) and download weights — expect
   a multi-hundred-MB first install; on a CPU box they work but are slow.

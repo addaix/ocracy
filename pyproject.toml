@@ -29,9 +29,9 @@ dependencies = []
 text = "mit"
 
 [project.urls]
-Homepage = "https://github.com/thorwhalen/ocracy"
-Repository = "https://github.com/thorwhalen/ocracy"
-Documentation = "https://thorwhalen.github.io/ocracy"
+Homepage = "https://github.com/addaix/ocracy"
+Repository = "https://github.com/addaix/ocracy"
+Documentation = "https://addaix.github.io/ocracy"
 
 [project.scripts]
 ocracy = "ocracy.__main__:main"
