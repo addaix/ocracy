@@ -21,7 +21,7 @@ as [`BaseOcrAdapter`](ocracy.make_backend.html.md#ocracy.make_backend.BaseOcrAda
 |-------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
 | [`validate_param`](#ocracy.translation.validate_param)(name, value, config)            | Validate a single parameter against `min`/`max`/`choices` in config.    |
 
-### ocracy.translation.make_kwargs_translator(param_map, , on_unsupported='warn')
+### ocracy.translation.make_kwargs_translator(param_map, `*`, on_unsupported='warn')
 
 Create a function that translates normalized kwargs to native kwargs.
 

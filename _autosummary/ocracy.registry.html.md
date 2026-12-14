@@ -59,7 +59,7 @@ A backend’s `BACKEND_CONFIG` without loading its adapter.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### ocracy.registry.get_default_backend(capability='read', , require_available=True)
+### ocracy.registry.get_default_backend(capability='read', `*`, require_available=True)
 
 Pick a sensible default backend id for a capability.
 

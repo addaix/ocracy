@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=785bba28"></script>
+    <script src="_static/documentation_options.js?v=dc233e31"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -57,7 +57,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.26" />
+  <meta name="docsearch:version" content="0.1.27" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -197,7 +197,7 @@
           
           
           
-          <a href="https://github.com/thorwhalen/ocracy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/addaix/ocracy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
       
@@ -298,7 +298,7 @@
           
           
           
-          <a href="https://github.com/thorwhalen/ocracy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/addaix/ocracy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
         
@@ -403,7 +403,7 @@ one granularity, so <code class="docutils literal notranslate"><span class="pre"
 <td><p>free</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ocracy[rapidocr]</span></code></p></td>
 <td><p><strong>line</strong></p></td>
-<td><p>the same PP-OCRv6 models as <code class="docutils literal notranslate"><span class="pre">paddleocr</span></code> via ONNX, without PaddlePaddle: light CPU install, ~2.5 s/page at <code class="docutils literal notranslate"><span class="pre">model_size=&quot;medium&quot;</span></code> (default), <code class="docutils literal notranslate"><span class="pre">&quot;small&quot;</span></code>/<code class="docutils literal notranslate"><span class="pre">&quot;tiny&quot;</span></code> faster (<a class="reference external" href="https://github.com/thorwhalen/ocracy/issues/22">#22</a>)</p></td>
+<td><p>the same PP-OCRv6 models as <code class="docutils literal notranslate"><span class="pre">paddleocr</span></code> via ONNX, without PaddlePaddle: light CPU install, ~2.5 s/page at <code class="docutils literal notranslate"><span class="pre">model_size=&quot;medium&quot;</span></code> (default), <code class="docutils literal notranslate"><span class="pre">&quot;small&quot;</span></code>/<code class="docutils literal notranslate"><span class="pre">&quot;tiny&quot;</span></code> faster (<a class="reference external" href="https://github.com/addaix/ocracy/issues/22">#22</a>)</p></td>
 </tr>
 <tr class="row-odd"><td><p>PaddleOCR</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">paddleocr</span></code></p></td>
@@ -411,7 +411,7 @@ one granularity, so <code class="docutils literal notranslate"><span class="pre"
 <td><p>free</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ocracy[paddleocr]</span></code></p></td>
 <td><p><strong>line</strong></p></td>
-<td><p>PaddleOCR 3.x, PP-OCRv6 models: near-perfect on clean and degraded print, (<a class="reference external" href="https://github.com/thorwhalen/ocracy/issues/1">#1</a>); heavier install, and <code class="docutils literal notranslate"><span class="pre">rapidocr</span></code> runs the same models more lightly, ~3 s/page CPU</p></td>
+<td><p>PaddleOCR 3.x, PP-OCRv6 models: near-perfect on clean and degraded print, (<a class="reference external" href="https://github.com/addaix/ocracy/issues/1">#1</a>); heavier install, and <code class="docutils literal notranslate"><span class="pre">rapidocr</span></code> runs the same models more lightly, ~3 s/page CPU</p></td>
 </tr>
 <tr class="row-even"><td><p>PaddleOCR PP-StructureV3</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">paddleocr-ppstructure</span></code></p></td>
@@ -648,7 +648,7 @@ privacy). The data lives in <code class="docutils literal notranslate"><span cla
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">implemented</span></code> is computed live from the code, so the ledger never lies about what
 actually runs. See <code class="docutils literal notranslate"><span class="pre">ocracy/data/SCHEMA.md</span></code> for every field. The full cited research
-report behind the ledger is in <a class="reference external" href="https://github.com/thorwhalen/ocracy/blob/HEAD/misc/docs/ocr_landscape_research.md"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">misc/docs/ocr_landscape_research.md</span></code></span></a>.</p>
+report behind the ledger is in <a class="reference external" href="https://github.com/addaix/ocracy/blob/HEAD/misc/docs/ocr_landscape_research.md"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">misc/docs/ocr_landscape_research.md</span></code></span></a>.</p>
 </section>
 <section id="getting-api-keys-remote-backends">
 <h2>Getting API keys (remote backends)<a class="headerlink" href="#getting-api-keys-remote-backends" title="Link to this heading">#</a></h2>
@@ -804,7 +804,7 @@ voxy, scribed) use it instead of copying it:</p>
 </section>
 </section>
 
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-08 14:35 UTC from <a href="https://github.com/thorwhalen/ocracy/commit/c36126070de1d7c3db46a61a937e3a16827e4083">c361260</a> (main) · ocracy 0.1.26 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-14 18:49 UTC from <a href="https://github.com/addaix/ocracy/commit/2b4143e85a8b359a818f61429f573d61c5fc8c6d">2b4143e</a> (main) · ocracy 0.1.27 · <a href="about-this-build.html">about this build</a></p>
 
                 </article>
               

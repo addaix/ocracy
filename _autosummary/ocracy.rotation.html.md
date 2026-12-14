@@ -45,14 +45,14 @@ Intersection-over-union of two boxes (0 when disjoint or empty).
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### ocracy.rotation.map_bbox_to_original(bbox, angle, , width, height)
+### ocracy.rotation.map_bbox_to_original(bbox, angle, `*`, width, height)
 
 Map a box of the rotated image back to the original image’s pixels.
 
 * **Return type:**
   [`BBox`](ocracy.base.html.md#ocracy.base.BBox)
 
-### ocracy.rotation.map_point_to_original(x, y, angle, , width, height)
+### ocracy.rotation.map_point_to_original(x, y, angle, `*`, width, height)
 
 Map a pixel point of the image rotated by `angle` back to the original.
 
@@ -62,7 +62,7 @@ CCW rotation applied with `expand=True` (0, 90, 180 or 270).
 * **Return type:**
   [`Tuple`](https://docs.python.org/3/library/typing.html#typing.Tuple)[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### ocracy.rotation.merge_duplicates(blocks, , merge_iou=0.5)
+### ocracy.rotation.merge_duplicates(blocks, `*`, merge_iou=0.5)
 
 Drop blocks that overlap an already-kept block of the same level.
 
@@ -89,7 +89,7 @@ Validate `rotations` (an angle or a sequence) as unique ints mod 360, in order.
 * **Return type:**
   [`Tuple`](https://docs.python.org/3/library/typing.html#typing.Tuple)[[`int`](https://docs.python.org/3/builtins/functions.html#int), [`...`](https://docs.python.org/3/builtins/constants.html#Ellipsis)]
 
-### ocracy.rotation.read_rotated(read, image, , rotations, merge_iou=0.5, \*\*kwargs)
+### ocracy.rotation.read_rotated(read, image, `*`, rotations, merge_iou=0.5, \*\*kwargs)
 
 Read `image` at each rotation with `read` and return one merged result.
 

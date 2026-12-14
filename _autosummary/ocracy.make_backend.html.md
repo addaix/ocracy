@@ -77,7 +77,7 @@ polygon `[(x, y), ...]` (4+ points). `None` passes through.
 * **Return type:**
   [`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`BBox`](ocracy.base.html.md#ocracy.base.BBox)]
 
-### ocracy.make_backend.make_block(text, , bbox=None, confidence=None, conf_scale=1.0, level='word', language=None, \*\*meta)
+### ocracy.make_backend.make_block(text, `*`, bbox=None, confidence=None, conf_scale=1.0, level='word', language=None, \*\*meta)
 
 Build a normalized [`TextBlock`](ocracy.base.html.md#ocracy.base.TextBlock).
 
@@ -88,7 +88,7 @@ percent-scale engines).
 * **Return type:**
   [`TextBlock`](ocracy.base.html.md#ocracy.base.TextBlock)
 
-### ocracy.make_backend.make_test_image(text='OCR test 123', , size=(640, 140), font_size=48)
+### ocracy.make_backend.make_test_image(text='OCR test 123', `*`, size=(640, 140), font_size=48)
 
 Render a black-on-white test image with `text` (needs Pillow).
 
@@ -96,7 +96,7 @@ Uses a real TrueType font (DejaVuSans, then Pillow’s sized default) at a
 legible size so OCR engines can actually read it — important for
 [`validate_adapter()`](#ocracy.make_backend.validate_adapter) to be a meaningful smoke test.
 
-### ocracy.make_backend.normalize_confidence(value, , scale=1.0)
+### ocracy.make_backend.normalize_confidence(value, `*`, scale=1.0)
 
 Normalize a raw confidence to `[0, 1]` (dividing by `scale`).
 
@@ -105,7 +105,7 @@ Normalize a raw confidence to `[0, 1]` (dividing by `scale`).
 * **Return type:**
   [`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### ocracy.make_backend.scaffold_backend(backend_id, , dest=None, overwrite=False, ledger=None, extra_overrides=None)
+### ocracy.make_backend.scaffold_backend(backend_id, `*`, dest=None, overwrite=False, ledger=None, extra_overrides=None)
 
 Create a new `ocracy/backends/<id>/` package from the template.
 
@@ -126,7 +126,7 @@ have to flesh out `param_map` and implement `adapter.py`’s `_read`.
 * **Returns:**
   The path to the created backend package.
 
-### ocracy.make_backend.validate_adapter(backend_id, , image=None, expect_text=None)
+### ocracy.make_backend.validate_adapter(backend_id, `*`, image=None, expect_text=None)
 
 Smoke-test a backend adapter end to end, returning a report dict.
 

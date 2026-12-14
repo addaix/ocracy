@@ -183,7 +183,7 @@ Whether a parameter (or mapping key) named `name` may hold a secret.
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### ocracy.kit.translation.make_translator(param_map, , backend='', on_unsupported='warn', always_raise=(), vocabulary=None, passthrough=(), skip_none=False, out_of_range='raise', stacklevel=2)
+### ocracy.kit.translation.make_translator(param_map, `*`, backend='', on_unsupported='warn', always_raise=(), vocabulary=None, passthrough=(), skip_none=False, out_of_range='raise', stacklevel=2)
 
 Build `translate(kwargs, *, on_unsupported=None) -> Translation` from a map.
 

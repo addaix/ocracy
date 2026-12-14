@@ -123,7 +123,7 @@ one-line strings.
 * **Type:**
   The fields of a declared credential row
 
-### *class* ocracy.kit.credentials.KeychainStore(service_prefix='', , account=None, run=None)
+### *class* ocracy.kit.credentials.KeychainStore(service_prefix='', `*`, account=None, run=None)
 
 Bases: [`Mapping`](https://docs.python.org/3/library/typing.html#typing.Mapping)
 
@@ -150,7 +150,7 @@ False
 'k-123'
 ```
 
-### *exception* ocracy.kit.credentials.MissingCredentialError(message='', , provider=None, env_vars=(), get_key_url=None)
+### *exception* ocracy.kit.credentials.MissingCredentialError(message='', `*`, provider=None, env_vars=(), get_key_url=None)
 
 Bases: [`RuntimeError`](https://docs.python.org/3/builtins/exceptions.html#RuntimeError)
 
@@ -182,7 +182,7 @@ it never hangs a caller.
 * **Type:**
   Seconds before a helper process (`security`) is abandoned
 
-### ocracy.kit.credentials.credential_help(provider, , guidance=None)
+### ocracy.kit.credentials.credential_help(provider, `*`, guidance=None)
 
 A short, link-bearing “how to get a key” line for `provider` (or `''`).
 
@@ -191,7 +191,7 @@ A short, link-bearing “how to get a key” line for `provider` (or `''`).
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### ocracy.kit.credentials.credential_lines(env_var, provider, , guidance=None)
+### ocracy.kit.credentials.credential_lines(env_var, provider, `*`, guidance=None)
 
 `export VAR  (get a key: URL)` lines for an install plan (empty if no var).
 
@@ -200,7 +200,7 @@ Several env vars (alternatives) are shown as `A / B`.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)
 
-### ocracy.kit.credentials.credential_rows(provider_env_vars, guidance=None, , unlocks=None, cost=None, also_requires=None)
+### ocracy.kit.credentials.credential_rows(provider_env_vars, guidance=None, `*`, unlocks=None, cost=None, also_requires=None)
 
 Declared-credential rows from the kit’s tables, one per provider.
 
@@ -231,14 +231,14 @@ The provider keys bound in this context by [`using_credentials()`](#ocracy.kit.c
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### ocracy.kit.credentials.env_var_names(provider=None, , env_var=None, provider_env_vars=None)
+### ocracy.kit.credentials.env_var_names(provider=None, `*`, env_var=None, provider_env_vars=None)
 
 The env vars the chain checks: `env_var` first, then the provider’s row.
 
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)
 
-### ocracy.kit.credentials.keychain_get(service, account=None, , run=None, timeout=15)
+### ocracy.kit.credentials.keychain_get(service, account=None, `*`, run=None, timeout=15)
 
 A macOS login-Keychain generic password, or `None` when there is none.
 
@@ -365,7 +365,7 @@ True
 * **Return type:**
   [`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### ocracy.kit.credentials.using_credentials(keys=None, , \*\*provider_keys)
+### ocracy.kit.credentials.using_credentials(keys=None, `/`, \*\*provider_keys)
 
 Bind provider keys for the `with` block (overlaying any outer binding).
 

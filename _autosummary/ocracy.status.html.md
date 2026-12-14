@@ -35,7 +35,7 @@ backends get called.
 | [`status_table`](#ocracy.status.status_table)([ids, info, columns, ...])    | Render an aligned Markdown table of backend status (also plain-text readable). |
 | [`names_with_sites`](#ocracy.status.names_with_sites)(ids, \*[, info])          | `"Name (website), Name2 (website2), ..."` for `ids` (name, not id).            |
 
-### ocracy.status.backend_ids(level='all', , info=None, test_image=None)
+### ocracy.status.backend_ids(level='all', `*`, info=None, test_image=None)
 
 Sorted backend ids at a readiness `level` (one of `LEVELS`).
 
@@ -45,7 +45,7 @@ Pass a precomputed `info` (from [`backend_info()`](#ocracy.status.backend_info))
 * **Return type:**
   [`List`](https://docs.python.org/3/library/typing.html#typing.List)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### ocracy.status.backend_info(ids=None, , run_tests=False, test_image=None)
+### ocracy.status.backend_info(ids=None, `*`, run_tests=False, test_image=None)
 
 Per-backend status: every ledger field plus `implemented`/`set_up`/`tested`.
 
@@ -73,7 +73,7 @@ whose key is set but whose client library isn’t installed is *not* set up
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### ocracy.status.is_tested(backend_id, , image=None)
+### ocracy.status.is_tested(backend_id, `*`, image=None)
 
 Actually run OCR on `image` (a generated one if None); True iff it worked.
 
@@ -83,14 +83,14 @@ backend isn’t set up or the run fails.
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### ocracy.status.names_with_sites(ids, , info=None)
+### ocracy.status.names_with_sites(ids, `*`, info=None)
 
 `"Name (website), Name2 (website2), ..."` for `ids` (name, not id).
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### ocracy.status.status_table(ids=None, , info=None, columns=None, run_tests=False, test_image=None)
+### ocracy.status.status_table(ids=None, `*`, info=None, columns=None, run_tests=False, test_image=None)
 
 Render an aligned Markdown table of backend status (also plain-text readable).
 

@@ -31,7 +31,7 @@ The key converters:
 | [`to_numpy`](#ocracy.util.to_numpy)(image)                                    | Convert any supported input into a numpy array (lazy import).                                                           |
 | [`check_import`](#ocracy.util.check_import)(module_name, \*, install_hint[, ...]) | Import `module_name` or raise a friendly, actionable ImportError.                                                       |
 
-### ocracy.util.check_import(module_name, , install_hint, feature='this')
+### ocracy.util.check_import(module_name, `*`, install_hint, feature='this')
 
 Import `module_name` or raise a friendly, actionable ImportError.
 
@@ -55,7 +55,7 @@ Delete `path` iff `is_temp` (the flag returned by [`ensure_file_path()`](#ocracy
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### ocracy.util.ensure_file_path(image, , suffix='.png')
+### ocracy.util.ensure_file_path(image, `*`, suffix='.png')
 
 Return `(path, is_temp)` for any supported input.
 
@@ -67,7 +67,7 @@ the [`image_path()`](#ocracy.util.image_path) context manager).
 * **Return type:**
   [`Tuple`](https://docs.python.org/3/library/typing.html#typing.Tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`bool`](https://docs.python.org/3/builtins/functions.html#bool)]
 
-### ocracy.util.image_path(image, , suffix='.png')
+### ocracy.util.image_path(image, `*`, suffix='.png')
 
 Context manager yielding a filesystem path for `image`, cleaning up temps.
 
@@ -88,7 +88,7 @@ True if `x` is a string that looks like an http(s) URL.
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### ocracy.util.load_image_bytes(image, , fmt='PNG')
+### ocracy.util.load_image_bytes(image, `*`, fmt='PNG')
 
 Return encoded image `bytes` for any supported input.
 

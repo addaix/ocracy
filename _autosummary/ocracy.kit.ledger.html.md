@@ -51,7 +51,7 @@ Stdlib only; imports nothing else from ocracy. pandas is imported by
 |----------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
 | [`Catalog`](#ocracy.kit.ledger.Catalog)([path, records, default_path, ...]) | A filterable, dict-like collection of [`BackendInfo`](#ocracy.kit.ledger.BackendInfo), keyed by id. |
 
-### *class* ocracy.kit.ledger.BackendInfo(record, , implemented=False)
+### *class* ocracy.kit.ledger.BackendInfo(record, `*`, implemented=False)
 
 Bases: [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)
 
@@ -141,14 +141,14 @@ catalog’s `capability_suffixes`, and its value is one of
 * **Return type:**
   [`Catalog`](#ocracy.kit.ledger.Catalog)
 
-#### compare(ids=None, , fields=None)
+#### compare(ids=None, `*`, fields=None)
 
 A trimmed, side-by-side view of selected backends and fields.
 
 * **Return type:**
   [`List`](https://docs.python.org/3/library/typing.html#typing.List)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
-#### filter(, predicate=None, implemented=None, \*\*criteria)
+#### filter(`*`, predicate=None, implemented=None, \*\*criteria)
 
 Return a new `Catalog` of backends matching every criterion.
 
@@ -179,7 +179,7 @@ Backends whose `languages_note` mentions `language` (name or code).
 * **Return type:**
   [`Catalog`](#ocracy.kit.ledger.Catalog)
 
-#### to_dataframe(, columns=None)
+#### to_dataframe(`*`, columns=None)
 
 Return a pandas DataFrame of the catalog (pandas imported lazily).
 

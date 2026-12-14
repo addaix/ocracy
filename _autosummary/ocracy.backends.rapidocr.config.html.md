@@ -9,7 +9,7 @@ recogniser’s script set, and `model_size` (`tiny` / `small` / `medium`,
 default `medium`) trades speed for accuracy: medium is about 2.5 s a page on a
 CPU, near-perfect on clean and degraded print; the older PP-OCRv4 mobile models
 read about 0.5 s a page but made about 10% character errors on clean print
-([https://github.com/thorwhalen/ocracy/issues/22](https://github.com/thorwhalen/ocracy/issues/22)). An unsupported language is
+([https://github.com/addaix/ocracy/issues/22](https://github.com/addaix/ocracy/issues/22)). An unsupported language is
 refused by the engine, listing the ones it supports.
 
 An existing install with only `rapidocr_onnxruntime` still works (see the

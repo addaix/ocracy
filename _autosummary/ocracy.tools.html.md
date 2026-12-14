@@ -21,14 +21,14 @@ turns their signatures into subcommands and options. Run `ocracy <command>
 | [`status`](#ocracy.tools.status)(\*[, level, run_tests, names])             | Print an OCR-backend readiness table (levels: all ⊇ implemented ⊇ set_up ⊇ tested). |
 | [`benchmark`](#ocracy.tools.benchmark)(corpus, \*[, backends, languages, ...]) | Score backends on a labelled corpus (CER, WER, seconds per page).                   |
 
-### ocracy.tools.backends(, capability=None)
+### ocracy.tools.backends(`*`, capability=None)
 
 List the backends ocracy can run right now (optionally by capability).
 
 * **Parameters:**
   **capability** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Filter to a capability, e.g. `math`, `tables`, `handwriting`.
 
-### ocracy.tools.benchmark(corpus, , backends=None, languages=None, output='table')
+### ocracy.tools.benchmark(corpus, `*`, backends=None, languages=None, output='table')
 
 Score backends on a labelled corpus (CER, WER, seconds per page).
 
@@ -42,7 +42,7 @@ Score backends on a labelled corpus (CER, WER, seconds per page).
 
 Report which backends are usable now, and how to install the rest.
 
-### ocracy.tools.find(, local=False, remote=False, free=False, implemented=False, handwriting=False, math=False, tables=False, language=None)
+### ocracy.tools.find(`*`, local=False, remote=False, free=False, implemented=False, handwriting=False, math=False, tables=False, language=None)
 
 Filter the ledger and print matching backends (id, where, pricing, best-for).
 
@@ -65,7 +65,7 @@ Print a backend’s full ledger record as JSON.
 * **Parameters:**
   **backend_id** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – A ledger id, e.g. `google-vision` (see `ocracy find`).
 
-### ocracy.tools.install(backend_id, , gpu=False, yes=False)
+### ocracy.tools.install(backend_id, `*`, gpu=False, yes=False)
 
 Plan (default) or run (`--yes`) the pip install for a backend.
 
@@ -77,7 +77,7 @@ wheels are surfaced, not run automatically.
   * **gpu** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – Surface GPU-wheel guidance.
   * **yes** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – Actually run `pip install` (otherwise just print the plan).
 
-### ocracy.tools.read(image, , backend=None, languages=None, output='text')
+### ocracy.tools.read(image, `*`, backend=None, languages=None, output='text')
 
 OCR an image and print the result.
 
@@ -87,7 +87,7 @@ OCR an image and print the result.
   * **languages** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Comma-separated language codes, e.g. `en,fr`.
   * **output** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – `text` (default), `json` (text + blocks), or `markdown`.
 
-### ocracy.tools.requirements(backend_id, , gpu=False)
+### ocracy.tools.requirements(backend_id, `*`, gpu=False)
 
 Show what a backend needs to run (pip, system deps, GPU, weights, creds).
 
@@ -95,7 +95,7 @@ Show what a backend needs to run (pip, system deps, GPU, weights, creds).
   * **backend_id** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Backend id, e.g. `paddleocr`.
   * **gpu** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – Include GPU-wheel guidance.
 
-### ocracy.tools.scaffold(backend_id, , dest=None)
+### ocracy.tools.scaffold(backend_id, `*`, dest=None)
 
 Generate a new backend package from its ledger entry.
 
@@ -105,7 +105,7 @@ Generate a new backend package from its ledger entry.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### ocracy.tools.status(, level='all', run_tests=False, names=False)
+### ocracy.tools.status(`*`, level='all', run_tests=False, names=False)
 
 Print an OCR-backend readiness table (levels: all ⊇ implemented ⊇ set_up ⊇ tested).
 

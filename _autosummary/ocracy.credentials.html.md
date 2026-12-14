@@ -42,7 +42,7 @@ or list).
 Where/how to get a key, per provider — powers the dynamic “missing credential”
 errors AND the README. Keep links current; these are user-facing.
 
-### *exception* ocracy.credentials.MissingCredentialError(message='', , provider=None, env_vars=(), get_key_url=None)
+### *exception* ocracy.credentials.MissingCredentialError(message='', `*`, provider=None, env_vars=(), get_key_url=None)
 
 Bases: [`RuntimeError`](https://docs.python.org/3/builtins/exceptions.html#RuntimeError)
 
@@ -99,7 +99,7 @@ The credentials ocracy reads, as declared-credential rows (exposed under
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)
 
-### ocracy.credentials.resolve_credential(provider=None, , api_key=None, env_var=None, required=True, prompt_if_missing=False, store=None)
+### ocracy.credentials.resolve_credential(provider=None, `*`, api_key=None, env_var=None, required=True, prompt_if_missing=False, store=None)
 
 Resolve a credential for a remote backend.
 
@@ -120,7 +120,7 @@ Resolve a credential for a remote backend.
   The resolved secret, or `None` when `required=False` and nothing was
   found.
 
-### ocracy.credentials.using_credentials(keys=None, , \*\*provider_keys)
+### ocracy.credentials.using_credentials(keys=None, `/`, \*\*provider_keys)
 
 Bind provider keys for the `with` block (overlaying any outer binding).
 

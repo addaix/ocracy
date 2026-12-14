@@ -7,6 +7,6 @@ recognition and formula recognition on top of the PP-OCR text models, rendered a
 Markdown (tables as HTML inside it). It is the capability RapidOCR and the plain
 `paddleocr` backend do not have, and it is slow on CPU: about 25 s a page on an
 Apple-silicon Mac, after a first-run download of the models (about 3 minutes).
-See [https://github.com/thorwhalen/ocracy/issues/1](https://github.com/thorwhalen/ocracy/issues/1) for the measurements.
+See [https://github.com/addaix/ocracy/issues/1](https://github.com/addaix/ocracy/issues/1) for the measurements.
 
 `languages` is handled exactly as for `paddleocr` (the same text models).

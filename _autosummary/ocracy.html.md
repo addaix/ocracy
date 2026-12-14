@@ -129,7 +129,7 @@ Horizontal extent `x1 - x0`.
 
 `(x, y, width, height)` — the convention many drawing libs expect.
 
-### *class* ocracy.BackendInfo(record, , implemented=False)
+### *class* ocracy.BackendInfo(record, `*`, implemented=False)
 
 Bases: [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)
 
@@ -198,7 +198,7 @@ warning is gone (or filtered).
 * **Return type:**
   [`OcrResult`](ocracy.base.html.md#ocracy.base.OcrResult)
 
-### *class* ocracy.Catalog(path=None, , \_records=None)
+### *class* ocracy.Catalog(path=None, `*`, \_records=None)
 
 Bases: [`Catalog`](ocracy.kit.ledger.html.md#ocracy.kit.ledger.Catalog)
 
@@ -254,7 +254,7 @@ surviving blocks (joined by newline).
 * **Return type:**
   [`OcrResult`](ocracy.base.html.md#ocracy.base.OcrResult)
 
-#### *classmethod* from_blocks(blocks, , backend='', raw=None, text=None, joiner='\\n', \*\*meta)
+#### *classmethod* from_blocks(blocks, `*`, backend='', raw=None, text=None, joiner='\\n', \*\*meta)
 
 Build a result from structured blocks.
 
@@ -265,7 +265,7 @@ reading order, or pre-join and pass `text` explicitly).
 * **Return type:**
   [`OcrResult`](ocracy.base.html.md#ocracy.base.OcrResult)
 
-#### *classmethod* from_text(text, , backend='', raw=None, \*\*meta)
+#### *classmethod* from_text(text, `*`, backend='', raw=None, \*\*meta)
 
 Build a minimal result from just a text string (no geometry).
 
@@ -370,7 +370,7 @@ Implemented backends whose dependency is importable right now.
 * **Return type:**
   [`List`](https://docs.python.org/3/library/typing.html#typing.List)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### ocracy.backend_ids(level='all', , info=None, test_image=None)
+### ocracy.backend_ids(level='all', `*`, info=None, test_image=None)
 
 Sorted backend ids at a readiness `level` (one of `LEVELS`).
 
@@ -380,7 +380,7 @@ Pass a precomputed `info` (from [`backend_info()`](#ocracy.backend_info)) to avo
 * **Return type:**
   [`List`](https://docs.python.org/3/library/typing.html#typing.List)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### ocracy.backend_info(ids=None, , run_tests=False, test_image=None)
+### ocracy.backend_info(ids=None, `*`, run_tests=False, test_image=None)
 
 Per-backend status: every ledger field plus `implemented`/`set_up`/`tested`.
 
@@ -461,7 +461,7 @@ A backend’s `BACKEND_CONFIG` without loading its adapter.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### ocracy.get_default_backend(capability='read', , require_available=True)
+### ocracy.get_default_backend(capability='read', `*`, require_available=True)
 
 Pick a sensible default backend id for a capability.
 
@@ -474,7 +474,7 @@ install error).
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### ocracy.install(backend_id, , yes=False, gpu=False, verify=True, upgrade=False)
+### ocracy.install(backend_id, `*`, yes=False, gpu=False, verify=True, upgrade=False)
 
 Plan (and optionally run) the pip install for a backend.
 
@@ -502,7 +502,7 @@ whose key is set but whose client library isn’t installed is *not* set up
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### ocracy.is_tested(backend_id, , image=None)
+### ocracy.is_tested(backend_id, `*`, image=None)
 
 Actually run OCR on `image` (a generated one if None); True iff it worked.
 
@@ -522,7 +522,7 @@ A backend matches `capability` if it appears in the backend’s
 * **Return type:**
   [`List`](https://docs.python.org/3/library/typing.html#typing.List)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### ocracy.make_block(text, , bbox=None, confidence=None, conf_scale=1.0, level='word', language=None, \*\*meta)
+### ocracy.make_block(text, `*`, bbox=None, confidence=None, conf_scale=1.0, level='word', language=None, \*\*meta)
 
 Build a normalized [`TextBlock`](ocracy.base.html.md#ocracy.base.TextBlock).
 
@@ -533,14 +533,14 @@ percent-scale engines).
 * **Return type:**
   [`TextBlock`](ocracy.base.html.md#ocracy.base.TextBlock)
 
-### ocracy.names_with_sites(ids, , info=None)
+### ocracy.names_with_sites(ids, `*`, info=None)
 
 `"Name (website), Name2 (website2), ..."` for `ids` (name, not id).
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### ocracy.ocr(image, , backend=None, rotations=None, \*\*kwargs)
+### ocracy.ocr(image, `*`, backend=None, rotations=None, \*\*kwargs)
 
 Read text from an image with any backend, returning a normalized result.
 
@@ -560,7 +560,7 @@ Read text from an image with any backend, returning a normalized result.
 * **Returns:**
   An [`OcrResult`](ocracy.base.html.md#ocracy.base.OcrResult) (`str(result)` is the text).
 
-### ocracy.read_text(image, , backend=None, \*\*kwargs)
+### ocracy.read_text(image, `*`, backend=None, \*\*kwargs)
 
 Like [`ocr()`](#ocracy.ocr) (same options, incl. `rotations=`) but returns just the text.
 
@@ -579,7 +579,7 @@ Register a backend at runtime (for third-party plugins).
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### ocracy.requirements(backend_id, , gpu=False)
+### ocracy.requirements(backend_id, `*`, gpu=False)
 
 Return structured install [`Requirements`](#ocracy.Requirements) for `backend_id`.
 
@@ -591,7 +591,7 @@ the recipe) and ledger-only backends (falls back to the ledger’s
 * **Return type:**
   [`Requirements`](ocracy.kit.install.html.md#ocracy.kit.install.Requirements)
 
-### ocracy.scaffold_backend(backend_id, , dest=None, overwrite=False, ledger=None, extra_overrides=None)
+### ocracy.scaffold_backend(backend_id, `*`, dest=None, overwrite=False, ledger=None, extra_overrides=None)
 
 Create a new `ocracy/backends/<id>/` package from the template.
 
@@ -612,7 +612,7 @@ have to flesh out `param_map` and implement `adapter.py`’s `_read`.
 * **Returns:**
   The path to the created backend package.
 
-### ocracy.status_table(ids=None, , info=None, columns=None, run_tests=False, test_image=None)
+### ocracy.status_table(ids=None, `*`, info=None, columns=None, run_tests=False, test_image=None)
 
 Render an aligned Markdown table of backend status (also plain-text readable).
 
@@ -623,7 +623,7 @@ tests; otherwise `run_tests` controls which set-up backends get OCR-tested.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### ocracy.validate_adapter(backend_id, , image=None, expect_text=None)
+### ocracy.validate_adapter(backend_id, `*`, image=None, expect_text=None)
 
 Smoke-test a backend adapter end to end, returning a report dict.
 

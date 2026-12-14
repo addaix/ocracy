@@ -59,7 +59,7 @@ An agent- and human-readable, copy-pasteable install plan.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### ocracy.kit.install.build_requirements(backend_id, , package, implemented, available, recipe=None, is_local=False, is_remote=False, ledger_pip='', credentials=(), platform=None, verify_command=None, unimplemented_note=None, alternative_label='Lighter alternative')
+### ocracy.kit.install.build_requirements(backend_id, `*`, package, implemented, available, recipe=None, is_local=False, is_remote=False, ledger_pip='', credentials=(), platform=None, verify_command=None, unimplemented_note=None, alternative_label='Lighter alternative')
 
 Build [`Requirements`](#ocracy.kit.install.Requirements) for `backend_id` from its recipe and known facts.
 
@@ -86,7 +86,7 @@ Build [`Requirements`](#ocracy.kit.install.Requirements) for `backend_id` from i
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### ocracy.kit.install.run_install(req, , package, yes=False, verify_code=None, upgrade=False)
+### ocracy.kit.install.run_install(req, `*`, package, yes=False, verify_code=None, upgrade=False)
 
 Plan (default) or run (`yes=True`) the pip install that `req` describes.
 

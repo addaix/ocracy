@@ -122,7 +122,7 @@ surviving blocks (joined by newline).
 * **Return type:**
   [`OcrResult`](#ocracy.base.OcrResult)
 
-#### *classmethod* from_blocks(blocks, , backend='', raw=None, text=None, joiner='\\n', \*\*meta)
+#### *classmethod* from_blocks(blocks, `*`, backend='', raw=None, text=None, joiner='\\n', \*\*meta)
 
 Build a result from structured blocks.
 
@@ -133,7 +133,7 @@ reading order, or pre-join and pass `text` explicitly).
 * **Return type:**
   [`OcrResult`](#ocracy.base.OcrResult)
 
-#### *classmethod* from_text(text, , backend='', raw=None, \*\*meta)
+#### *classmethod* from_text(text, `*`, backend='', raw=None, \*\*meta)
 
 Build a minimal result from just a text string (no geometry).
 

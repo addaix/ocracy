@@ -63,7 +63,7 @@ The decisions behind its shape are in `docs/adr/0001-facade-kit.md`.
 |---------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
 | [`MissingCredentialError`](#ocracy.kit.MissingCredentialError)([message, provider, ...]) | A required credential could not be resolved; the message says how to get one. |
 
-### *class* ocracy.kit.BackendInfo(record, , implemented=False)
+### *class* ocracy.kit.BackendInfo(record, `*`, implemented=False)
 
 Bases: [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)
 
@@ -147,14 +147,14 @@ catalog’s `capability_suffixes`, and its value is one of
 * **Return type:**
   [`Catalog`](ocracy.kit.ledger.html.md#ocracy.kit.ledger.Catalog)
 
-#### compare(ids=None, , fields=None)
+#### compare(ids=None, `*`, fields=None)
 
 A trimmed, side-by-side view of selected backends and fields.
 
 * **Return type:**
   [`List`](https://docs.python.org/3/library/typing.html#typing.List)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
-#### filter(, predicate=None, implemented=None, \*\*criteria)
+#### filter(`*`, predicate=None, implemented=None, \*\*criteria)
 
 Return a new `Catalog` of backends matching every criterion.
 
@@ -185,7 +185,7 @@ Backends whose `languages_note` mentions `language` (name or code).
 * **Return type:**
   [`Catalog`](ocracy.kit.ledger.html.md#ocracy.kit.ledger.Catalog)
 
-#### to_dataframe(, columns=None)
+#### to_dataframe(`*`, columns=None)
 
 Return a pandas DataFrame of the catalog (pandas imported lazily).
 
@@ -196,7 +196,7 @@ All records as plain dicts.
 * **Return type:**
   [`List`](https://docs.python.org/3/library/typing.html#typing.List)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
-### *class* ocracy.kit.KeychainStore(service_prefix='', , account=None, run=None)
+### *class* ocracy.kit.KeychainStore(service_prefix='', `*`, account=None, run=None)
 
 Bases: [`Mapping`](https://docs.python.org/3/library/typing.html#typing.Mapping)
 
@@ -223,7 +223,7 @@ False
 'k-123'
 ```
 
-### *exception* ocracy.kit.MissingCredentialError(message='', , provider=None, env_vars=(), get_key_url=None)
+### *exception* ocracy.kit.MissingCredentialError(message='', `*`, provider=None, env_vars=(), get_key_url=None)
 
 Bases: [`RuntimeError`](https://docs.python.org/3/builtins/exceptions.html#RuntimeError)
 
@@ -287,7 +287,7 @@ Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueEr
 
 A backend cannot honour a parameter, and the policy says not to drop it.
 
-### ocracy.kit.build_requirements(backend_id, , package, implemented, available, recipe=None, is_local=False, is_remote=False, ledger_pip='', credentials=(), platform=None, verify_command=None, unimplemented_note=None, alternative_label='Lighter alternative')
+### ocracy.kit.build_requirements(backend_id, `*`, package, implemented, available, recipe=None, is_local=False, is_remote=False, ledger_pip='', credentials=(), platform=None, verify_command=None, unimplemented_note=None, alternative_label='Lighter alternative')
 
 Build [`Requirements`](#ocracy.kit.Requirements) for `backend_id` from its recipe and known facts.
 
@@ -317,7 +317,7 @@ The standalone form of the translator’s `out_of_range='raise'` check; returns
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### ocracy.kit.credential_help(provider, , guidance=None)
+### ocracy.kit.credential_help(provider, `*`, guidance=None)
 
 A short, link-bearing “how to get a key” line for `provider` (or `''`).
 
@@ -326,7 +326,7 @@ A short, link-bearing “how to get a key” line for `provider` (or `''`).
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### ocracy.kit.credential_lines(env_var, provider, , guidance=None)
+### ocracy.kit.credential_lines(env_var, provider, `*`, guidance=None)
 
 `export VAR  (get a key: URL)` lines for an install plan (empty if no var).
 
@@ -335,7 +335,7 @@ Several env vars (alternatives) are shown as `A / B`.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)
 
-### ocracy.kit.credential_rows(provider_env_vars, guidance=None, , unlocks=None, cost=None, also_requires=None)
+### ocracy.kit.credential_rows(provider_env_vars, guidance=None, `*`, unlocks=None, cost=None, also_requires=None)
 
 Declared-credential rows from the kit’s tables, one per provider.
 
@@ -373,14 +373,14 @@ The provider keys bound in this context by [`using_credentials()`](#ocracy.kit.u
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### ocracy.kit.env_var_names(provider=None, , env_var=None, provider_env_vars=None)
+### ocracy.kit.env_var_names(provider=None, `*`, env_var=None, provider_env_vars=None)
 
 The env vars the chain checks: `env_var` first, then the provider’s row.
 
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)
 
-### ocracy.kit.make_translator(param_map, , backend='', on_unsupported='warn', always_raise=(), vocabulary=None, passthrough=(), skip_none=False, out_of_range='raise', stacklevel=2)
+### ocracy.kit.make_translator(param_map, `*`, backend='', on_unsupported='warn', always_raise=(), vocabulary=None, passthrough=(), skip_none=False, out_of_range='raise', stacklevel=2)
 
 Build `translate(kwargs, *, on_unsupported=None) -> Translation` from a map.
 
@@ -484,7 +484,7 @@ True
 * **Return type:**
   [`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### ocracy.kit.run_install(req, , package, yes=False, verify_code=None, upgrade=False)
+### ocracy.kit.run_install(req, `*`, package, yes=False, verify_code=None, upgrade=False)
 
 Plan (default) or run (`yes=True`) the pip install that `req` describes.
 
@@ -501,7 +501,7 @@ Plan (default) or run (`yes=True`) the pip install that `req` describes.
   `{backend, requirements, ran, available_before, message?, pip_argv?,
   returncode?, stdout_tail?, stderr_tail?, available_after?, system_todo?}`.
 
-### ocracy.kit.using_credentials(keys=None, , \*\*provider_keys)
+### ocracy.kit.using_credentials(keys=None, `/`, \*\*provider_keys)
 
 Bind provider keys for the `with` block (overlaying any outer binding).
 

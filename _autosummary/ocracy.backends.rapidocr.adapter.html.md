@@ -3,7 +3,7 @@
 Adapter for RapidOCR — image -> text + quad boxes via ONNXRuntime PP-OCR.
 
 `rapidocr` 3.x runs the same PP-OCRv6 models as PaddleOCR through ONNX, without
-PaddlePaddle (measured in [https://github.com/thorwhalen/ocracy/issues/22](https://github.com/thorwhalen/ocracy/issues/22)). Its
+PaddlePaddle (measured in [https://github.com/addaix/ocracy/issues/22](https://github.com/addaix/ocracy/issues/22)). Its
 result is an object with `boxes` / `txts` / `scores` (all `None` when
 nothing is found). The adapter builds the v6 pipeline at the requested `lang` and
 `model_size` (one engine cached per pair).

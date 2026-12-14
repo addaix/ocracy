@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=785bba28"></script>
+    <script src="_static/documentation_options.js?v=dc233e31"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -57,7 +57,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.26" />
+  <meta name="docsearch:version" content="0.1.27" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -197,7 +197,7 @@
           
           
           
-          <a href="https://github.com/thorwhalen/ocracy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/addaix/ocracy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
       
@@ -296,7 +296,7 @@
           
           
           
-          <a href="https://github.com/thorwhalen/ocracy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/addaix/ocracy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
         
@@ -385,34 +385,34 @@ machine-readable copies of this documentation.</p>
 <section id="ocracy">
 <h3><code class="docutils literal notranslate"><span class="pre">ocracy</span></code><a class="headerlink" href="#ocracy" title="Link to this heading">#</a></h3>
 <p>Extract text from images, scans, screenshots, photos, or PDFs using the <code class="docutils literal notranslate"><span class="pre">ocracy</span></code> package — one uniform interface over many OCR engines (Tesseract, EasyOCR, PaddleOCR, Apple Vision, Google Vision, AWS Textract, Azure, Mathpix, Claude/GPT vision, …). Use when the user wants to “extract/read/get the text from this image/scan/screenshot/photo/PDF”, “OCR this”, “image to text”, “transcribe handwriting”, “pull the text out of a picture”, “read a receipt/ form/document”, or “turn an equation image into LaTeX”. Covers the one-line call, choosing/installing a backend, reading the result (text + boxes + confidence), languages, and the <code class="docutils literal notranslate"><span class="pre">ocracy</span></code> CLI. For <em>picking</em> the best engine for a need, see ocracy-choose-backend; for <em>adding</em> a new engine, see ocracy-add-backend.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gh<span class="w"> </span>skill<span class="w"> </span>install<span class="w"> </span>thorwhalen/ocracy<span class="w"> </span>ocracy<span class="w"> </span>--agent<span class="w"> </span>claude-code
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gh<span class="w"> </span>skill<span class="w"> </span>install<span class="w"> </span>addaix/ocracy<span class="w"> </span>ocracy<span class="w"> </span>--agent<span class="w"> </span>claude-code
 </pre></div>
 </div>
-<p>Source: <a class="reference external" href="https://github.com/thorwhalen/ocracy/tree/HEAD/ocracy/data/skills/ocracy"><code class="docutils literal notranslate"><span class="pre">ocracy/data/skills/ocracy</span></code></a> (bundled with the pip package).</p>
+<p>Source: <a class="reference external" href="https://github.com/addaix/ocracy/tree/HEAD/ocracy/data/skills/ocracy"><code class="docutils literal notranslate"><span class="pre">ocracy/data/skills/ocracy</span></code></a> (bundled with the pip package).</p>
 </section>
 <section id="ocracy-add-backend">
 <h3><code class="docutils literal notranslate"><span class="pre">ocracy-add-backend</span></code><a class="headerlink" href="#ocracy-add-backend" title="Link to this heading">#</a></h3>
 <p>Build a new OCR backend façade for the ocracy package — wrap any engine or service (Tesseract, EasyOCR, PaddleOCR, Google Vision, AWS Textract, Mathpix, a VLM, …) behind ocracy’s uniform <code class="docutils literal notranslate"><span class="pre">ocr()</span></code> interface. Use when the user wants to “add a backend to ocracy”, “wrap <engine> in ocracy”, “implement an OCR façade”, “make ocracy support <service>”, pick a backend from the ledger and make it real, or extend ocracy’s engine coverage. Walks through scaffolding from the ledger, filling the config/param_map, implementing the adapter’s <code class="docutils literal notranslate"><span class="pre">_read</span></code>, normalizing output to <code class="docutils literal notranslate"><span class="pre">OcrResult</span></code>, handling credentials, packaging the extra, and validating end to end.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gh<span class="w"> </span>skill<span class="w"> </span>install<span class="w"> </span>thorwhalen/ocracy<span class="w"> </span>ocracy-add-backend<span class="w"> </span>--agent<span class="w"> </span>claude-code
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gh<span class="w"> </span>skill<span class="w"> </span>install<span class="w"> </span>addaix/ocracy<span class="w"> </span>ocracy-add-backend<span class="w"> </span>--agent<span class="w"> </span>claude-code
 </pre></div>
 </div>
-<p>Source: <a class="reference external" href="https://github.com/thorwhalen/ocracy/tree/HEAD/ocracy/data/skills/ocracy-add-backend"><code class="docutils literal notranslate"><span class="pre">ocracy/data/skills/ocracy-add-backend</span></code></a> (bundled with the pip package).</p>
+<p>Source: <a class="reference external" href="https://github.com/addaix/ocracy/tree/HEAD/ocracy/data/skills/ocracy-add-backend"><code class="docutils literal notranslate"><span class="pre">ocracy/data/skills/ocracy-add-backend</span></code></a> (bundled with the pip package).</p>
 </section>
 <section id="ocracy-choose-backend">
 <h3><code class="docutils literal notranslate"><span class="pre">ocracy-choose-backend</span></code><a class="headerlink" href="#ocracy-choose-backend" title="Link to this heading">#</a></h3>
 <p>Choose or compare OCR engines/services using ocracy’s data-driven ledger (64 researched backends). Use when the user asks “which OCR should I use”, “what’s the best OCR for &lt;language / handwriting / math / tables / receipts&gt;”, “compare OCR engines/services”, “local vs cloud OCR”, “cheapest OCR API”, “free offline OCR”, “OCR options”, or wants to weigh accuracy / price / privacy / language coverage before committing to a backend. Filters the ledger by feature and explains the trade-offs. For actually running OCR see ocracy; for adding a new engine see ocracy-add-backend.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gh<span class="w"> </span>skill<span class="w"> </span>install<span class="w"> </span>thorwhalen/ocracy<span class="w"> </span>ocracy-choose-backend<span class="w"> </span>--agent<span class="w"> </span>claude-code
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gh<span class="w"> </span>skill<span class="w"> </span>install<span class="w"> </span>addaix/ocracy<span class="w"> </span>ocracy-choose-backend<span class="w"> </span>--agent<span class="w"> </span>claude-code
 </pre></div>
 </div>
-<p>Source: <a class="reference external" href="https://github.com/thorwhalen/ocracy/tree/HEAD/ocracy/data/skills/ocracy-choose-backend"><code class="docutils literal notranslate"><span class="pre">ocracy/data/skills/ocracy-choose-backend</span></code></a> (bundled with the pip package).</p>
+<p>Source: <a class="reference external" href="https://github.com/addaix/ocracy/tree/HEAD/ocracy/data/skills/ocracy-choose-backend"><code class="docutils literal notranslate"><span class="pre">ocracy/data/skills/ocracy-choose-backend</span></code></a> (bundled with the pip package).</p>
 </section>
 <section id="ocracy-install-backend">
 <h3><code class="docutils literal notranslate"><span class="pre">ocracy-install-backend</span></code><a class="headerlink" href="#ocracy-install-backend" title="Link to this heading">#</a></h3>
 <p>Install / set up an ocracy OCR backend that isn’t available yet — handle the heavy or awkward installs (PaddleOCR’s framework, Torch-based EasyOCR/TrOCR/ pix2tex, Tesseract’s <em>system</em> binary, GPU vs CPU wheels, first-run model-weight downloads, remote-API credentials). Use when ocracy raises “Backend X requires: pip install …”, an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> for an OCR engine, when the user says “install <engine> for ocracy”, “set up paddleocr/easyocr/tesseract”, “make this OCR backend work”, “ocracy backend not installed”, or “which OCR backends do I have installed”. Drives <code class="docutils literal notranslate"><span class="pre">ocracy.requirements()</span></code>, <code class="docutils literal notranslate"><span class="pre">ocracy.check()</span></code>, <code class="docutils literal notranslate"><span class="pre">ocracy.doctor()</span></code>, and <code class="docutils literal notranslate"><span class="pre">ocracy.install()</span></code>. To <em>pick</em> a backend first see ocracy-choose-backend; to <em>use</em> one see ocracy.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gh<span class="w"> </span>skill<span class="w"> </span>install<span class="w"> </span>thorwhalen/ocracy<span class="w"> </span>ocracy-install-backend<span class="w"> </span>--agent<span class="w"> </span>claude-code
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gh<span class="w"> </span>skill<span class="w"> </span>install<span class="w"> </span>addaix/ocracy<span class="w"> </span>ocracy-install-backend<span class="w"> </span>--agent<span class="w"> </span>claude-code
 </pre></div>
 </div>
-<p>Source: <a class="reference external" href="https://github.com/thorwhalen/ocracy/tree/HEAD/ocracy/data/skills/ocracy-install-backend"><code class="docutils literal notranslate"><span class="pre">ocracy/data/skills/ocracy-install-backend</span></code></a> (bundled with the pip package).</p>
+<p>Source: <a class="reference external" href="https://github.com/addaix/ocracy/tree/HEAD/ocracy/data/skills/ocracy-install-backend"><code class="docutils literal notranslate"><span class="pre">ocracy/data/skills/ocracy-install-backend</span></code></a> (bundled with the pip package).</p>
 <p>The bundled skills are also on disk after <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">ocracy</span></code>, under the package’s <code class="docutils literal notranslate"><span class="pre">data/skills/</span></code> directory; link them into an agent without network access with <code class="docutils literal notranslate"><span class="pre">skill</span> <span class="pre">link-skills</span> <span class="pre">&lt;that</span> <span class="pre">directory&gt;</span></code>.</p>
 </section>
 </section>
@@ -420,17 +420,17 @@ machine-readable copies of this documentation.</p>
 <h2>Instruction files<a class="headerlink" href="#instruction-files" title="Link to this heading">#</a></h2>
 <p>Files agents read before working in this repository.</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://github.com/thorwhalen/ocracy/tree/HEAD/CLAUDE.md"><code class="docutils literal notranslate"><span class="pre">CLAUDE.md</span></code></a>: read by Claude Code</p></li>
+<li><p><a class="reference external" href="https://github.com/addaix/ocracy/tree/HEAD/CLAUDE.md"><code class="docutils literal notranslate"><span class="pre">CLAUDE.md</span></code></a>: read by Claude Code</p></li>
 </ul>
 </section>
 <section id="machine-readable-documentation">
 <h2>Machine-readable documentation<a class="headerlink" href="#machine-readable-documentation" title="Link to this heading">#</a></h2>
 <p>This site publishes the same documentation in forms that fit an agent’s context window:</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://thorwhalen.github.io/ocracy/llms.txt"><code class="docutils literal notranslate"><span class="pre">llms.txt</span></code></a>: an index of every page with a one-line description (<a class="reference external" href="https://llmstxt.org">llms.txt</a> format)</p></li>
-<li><p><a class="reference external" href="https://thorwhalen.github.io/ocracy/ocracy.md"><code class="docutils literal notranslate"><span class="pre">ocracy.md</span></code></a>: the whole documentation as one Markdown file</p></li>
+<li><p><a class="reference external" href="https://addaix.github.io/ocracy/llms.txt"><code class="docutils literal notranslate"><span class="pre">llms.txt</span></code></a>: an index of every page with a one-line description (<a class="reference external" href="https://llmstxt.org">llms.txt</a> format)</p></li>
+<li><p><a class="reference external" href="https://addaix.github.io/ocracy/ocracy.md"><code class="docutils literal notranslate"><span class="pre">ocracy.md</span></code></a>: the whole documentation as one Markdown file</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&lt;page&gt;.html.md</span></code>: a rendered Markdown twin of every page, advertised from each page’s <code class="docutils literal notranslate"><span class="pre">&lt;head&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">&lt;link</span> <span class="pre">rel=&quot;alternate&quot;</span> <span class="pre">type=&quot;text/markdown&quot;&gt;</span></code></p></li>
-<li><p><a class="reference external" href="https://thorwhalen.github.io/ocracy/objects.inv"><code class="docutils literal notranslate"><span class="pre">objects.inv</span></code></a>: the Sphinx inventory: a symbol-to-URL index (<code class="docutils literal notranslate"><span class="pre">sphobjinv</span> <span class="pre">convert</span> <span class="pre">plain</span> <span class="pre">objects.inv</span> <span class="pre">-</span></code>)</p></li>
+<li><p><a class="reference external" href="https://addaix.github.io/ocracy/objects.inv"><code class="docutils literal notranslate"><span class="pre">objects.inv</span></code></a>: the Sphinx inventory: a symbol-to-URL index (<code class="docutils literal notranslate"><span class="pre">sphobjinv</span> <span class="pre">convert</span> <span class="pre">plain</span> <span class="pre">objects.inv</span> <span class="pre">-</span></code>)</p></li>
 </ul>
 </section>
 </section>
