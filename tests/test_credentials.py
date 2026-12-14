@@ -177,7 +177,7 @@ def test_also_requires_accepts_a_tuple_and_dedupes():
     assert normalize_credential_row(row)["also_requires"] == ["B", "C"]
 
 
-# --- references and the Keychain store (thorwhalen/ocracy#36) ---------------------
+# --- references and the Keychain store (addaix/ocracy#36) ---------------------
 
 from types import SimpleNamespace as _NS
 
