@@ -381,7 +381,12 @@ class KeychainStore(Mapping):
         self.service_prefix, self.account, self._run = service_prefix, account, run
 
     def __getitem__(self, name: str) -> str:
-        value = keychain_get(self.service_prefix + name, self.account, run=self._run)
+        service = self.service_prefix + name
+        if not service:
+            # keychain_get refuses an empty service with ValueError, and a store
+            # miss is a KeyError: an empty key is a miss like any other (#41).
+            raise KeyError(name)
+        value = keychain_get(service, self.account, run=self._run)
         if value is None:
             raise KeyError(name)
         return value

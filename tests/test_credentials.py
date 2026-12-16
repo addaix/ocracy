@@ -258,7 +258,7 @@ def test_an_empty_keychain_service_is_refused_not_a_wildcard():
         with pytest.raises(ValueError, match="service"):
             resolve_reference(ref, schemes={"keychain": lambda rest: (
                 keychain_get(rest.partition("/")[0], run=run), "x")})
-    with pytest.raises(ValueError):
+    with pytest.raises(KeyError):
         KeychainStore("", run=run)[""]
     assert run.calls == []
 
@@ -322,3 +322,22 @@ def test_keychain_store_with_an_account():
     run = _fake_security({("svc-K", "me"): "v"})
     assert KeychainStore("svc-", account="me", run=run)["K"] == "v"
     assert KeychainStore("svc-", run=run).get("K") is None
+
+
+def test_an_empty_key_is_a_store_miss_not_a_value_error():
+    run = _fake_security({})
+    store = KeychainStore("", run=run)
+    assert ("" in store) is False
+    with pytest.raises(KeyError):
+        store[""]
+    assert run.calls == []
+
+
+def test_an_empty_key_does_not_stop_an_optional_chain(monkeypatch):
+    # The provider's own variable is checked before the names given, so it must
+    # be clear for the empty key to be the only reason nothing resolves.
+    monkeypatch.delenv("OCR_SPACE_API_KEY", raising=False)
+    run = _fake_security({})
+    assert resolve_credential(
+        "ocr-space", env_var=["", "NOT_SET_ANYWHERE"], store=KeychainStore("", run=run), required=False
+    ) is None
