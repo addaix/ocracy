@@ -200,7 +200,7 @@ ocracy.catalog.compare(["tesseract", "google-vision", "mathpix"])
 
 `implemented` is computed live from the code, so the ledger never lies about what
 actually runs. See `ocracy/data/SCHEMA.md` for every field. The full cited research
-report behind the ledger is in [`misc/docs/ocr_landscape_research.md`]().
+report behind the ledger is in [`misc/docs/ocr_landscape_research.md`](misc/docs/ocr_landscape_research.md).
 
 ## Getting API keys (remote backends)
 

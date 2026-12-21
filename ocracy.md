@@ -1,4 +1,4 @@
-> built 2026-12-14 18:49 UTC from 2b4143e (main) · ocracy 0.1.27. Details: build_info.json
+> built 2026-12-21 19:51 UTC from e56dfb5 (main) · ocracy 0.1.28. Details: build_info.json
 
 # index.html.md
 
@@ -204,7 +204,7 @@ ocracy.catalog.compare(["tesseract", "google-vision", "mathpix"])
 
 `implemented` is computed live from the code, so the ledger never lies about what
 actually runs. See `ocracy/data/SCHEMA.md` for every field. The full cited research
-report behind the ledger is in [`misc/docs/ocr_landscape_research.md`]().
+report behind the ledger is in [`misc/docs/ocr_landscape_research.md`](misc/docs/ocr_landscape_research.md).
 
 ## Getting API keys (remote backends)
 
@@ -2728,7 +2728,8 @@ The value a configuration string names: where a secret lives, or the value itsel
 A reference decides what the process reads (`file:` any readable file, `env:` any
 variable) and the value then goes wherever the setting feeds it, so resolve references
 only from settings you trust. A scheme written in the wrong case or after a space
-(`ENV:X`, \`\` env:X\`\`) is refused rather than taken as a literal secret.
+(`ENV:X`, \`\` env:X\`\`), or with a space after its colon (`env: X`), is refused
+rather than taken as a literal secret or a name that quietly finds nothing.
 
 When the reference names something that is absent, raise `error(message)`
 (default [`MissingCredentialError`](_autosummary/ocracy.kit.html.md#ocracy.kit.MissingCredentialError)), the message saying where it looked, or
@@ -3143,7 +3144,8 @@ The value a configuration string names: where a secret lives, or the value itsel
 A reference decides what the process reads (`file:` any readable file, `env:` any
 variable) and the value then goes wherever the setting feeds it, so resolve references
 only from settings you trust. A scheme written in the wrong case or after a space
-(`ENV:X`, \`\` env:X\`\`) is refused rather than taken as a literal secret.
+(`ENV:X`, \`\` env:X\`\`), or with a space after its colon (`env: X`), is refused
+rather than taken as a literal secret or a name that quietly finds nothing.
 
 When the reference names something that is absent, raise `error(message)`
 (default [`MissingCredentialError`](_autosummary/ocracy.kit.credentials.html.md#ocracy.kit.credentials.MissingCredentialError)), the message saying where it looked, or
@@ -4561,18 +4563,18 @@ This site publishes the same documentation in forms that fit an agent’s contex
 
 # About this build
 
-This documentation was built on **2026-12-14 18:49 UTC** from commit 2b4143e on branch main, for **ocracy 0.1.27** (from pyproject.toml).
+This documentation was built on **2026-12-21 19:51 UTC** from commit e56dfb5 on branch main, for **ocracy 0.1.28** (from pyproject.toml).
 
 #### WARNING
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.27) is behind the latest release on PyPI (0.1.28): `pip install ocracy` gives newer code than these docs describe.
+- The documented version (0.1.28) is behind the latest release on PyPI (0.1.29): `pip install ocracy` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 2b4143e85a8b359a818f61429f573d61c5fc8c6d |
+| Commit              | e56dfb545d5ded1122d40c24876149db434340df |
 | Branch              | main                                     |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -4583,9 +4585,9 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | addaix/ocracy                                                                 |
-| Run          | 49364490926                                                                   |
+| Run          | 50884636050                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 2b4143e85a8b359a818f61429f573d61c5fc8c6d (in the history of the built commit) |
+| Event commit | e56dfb545d5ded1122d40c24876149db434340df (in the history of the built commit) |
 
 ## Tools
 
@@ -4610,13 +4612,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.1.28, newer than the documented version (0.1.27).
+Latest release: 0.1.29, newer than the documented version (0.1.28).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/addaix/ocracy && cd ocracy
-git checkout 2b4143e85a8b359a818f61429f573d61c5fc8c6d
+git checkout e56dfb545d5ded1122d40c24876149db434340df
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

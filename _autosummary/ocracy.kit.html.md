@@ -455,7 +455,8 @@ The value a configuration string names: where a secret lives, or the value itsel
 A reference decides what the process reads (`file:` any readable file, `env:` any
 variable) and the value then goes wherever the setting feeds it, so resolve references
 only from settings you trust. A scheme written in the wrong case or after a space
-(`ENV:X`, \`\` env:X\`\`) is refused rather than taken as a literal secret.
+(`ENV:X`, \`\` env:X\`\`), or with a space after its colon (`env: X`), is refused
+rather than taken as a literal secret or a name that quietly finds nothing.
 
 When the reference names something that is absent, raise `error(message)`
 (default [`MissingCredentialError`](#ocracy.kit.MissingCredentialError)), the message saying where it looked, or
