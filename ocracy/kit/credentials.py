@@ -381,6 +381,8 @@ class KeychainStore(Mapping):
         self.service_prefix, self.account, self._run = service_prefix, account, run
 
     def __getitem__(self, name: str) -> str:
+        if not self.service_prefix + name:  # no service to look up: simply not here
+            raise KeyError(name)
         value = keychain_get(self.service_prefix + name, self.account, run=self._run)
         if value is None:
             raise KeyError(name)
@@ -447,7 +449,8 @@ def resolve_reference(
     A reference decides what the process reads (``file:`` any readable file, ``env:`` any
     variable) and the value then goes wherever the setting feeds it, so resolve references
     only from settings you trust. A scheme written in the wrong case or after a space
-    (``ENV:X``, `` env:X``) is refused rather than taken as a literal secret.
+    (``ENV:X``, `` env:X``), or with a space after its colon (``env: X``), is refused
+    rather than taken as a literal secret or a name that quietly finds nothing.
 
     When the reference names something that is absent, raise ``error(message)``
     (default :class:`MissingCredentialError`), the message saying where it looked, or
@@ -486,6 +489,11 @@ def resolve_reference(
             )
         if not sep or resolver is None:
             return ref
+        if rest[:1].isspace():
+            raise error(
+                f"{what}: {ref.partition(':')[0] + ':'!r} looks like a reference but has "
+                f"a space after the colon (write {scheme}:NAME)"
+            )
         value, where = resolver(rest)
     if value is None and required:
         raise error(f"{what}: nothing found in {where}")
