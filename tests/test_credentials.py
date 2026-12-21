@@ -258,9 +258,27 @@ def test_an_empty_keychain_service_is_refused_not_a_wildcard():
         with pytest.raises(ValueError, match="service"):
             resolve_reference(ref, schemes={"keychain": lambda rest: (
                 keychain_get(rest.partition("/")[0], run=run), "x")})
-    with pytest.raises(ValueError):
+    with pytest.raises(KeyError):  # a store lookup with nothing to name is a miss
         KeychainStore("", run=run)[""]
+    assert "" not in KeychainStore("", run=run)
     assert run.calls == []
+
+
+def test_an_empty_name_in_the_chain_is_skipped_not_raised():
+    run = _fake_security({})
+    store = KeychainStore("", run=run)
+    assert resolve_credential("ocr", env_var=["", "OCRACY_SURELY_UNSET"], store=store,
+                              required=False) is None
+    assert [c[c.index("-s") + 1] for c in run.calls] == ["OCRACY_SURELY_UNSET"]
+
+
+def test_a_space_after_the_scheme_colon_is_refused():
+    for ref in ("env: HOME", "keychain: svc", "file: /x", "env:\tHOME"):
+        with pytest.raises(MissingCredentialError, match="space after the colon"):
+            resolve_reference(ref)
+        with pytest.raises(MissingCredentialError, match="space after the colon"):
+            resolve_reference(ref, required=False)
+    assert resolve_reference("literal: kept as is") == " kept as is"
 
 
 def test_a_near_miss_scheme_is_refused_and_literal_escapes():
