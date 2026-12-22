@@ -76,6 +76,7 @@ from __future__ import annotations
 import contextlib
 import os
 import sys
+import unicodedata
 from collections.abc import MutableMapping
 from pathlib import Path
 from contextvars import ContextVar
@@ -430,6 +431,10 @@ REFERENCE_SCHEMES: Mapping[str, Callable] = {
 }
 
 
+#: What follows the colon of each scheme, for messages.
+_REFERENCE_PLACEHOLDERS = {"env": "NAME", "keychain": "SERVICE", "file": "PATH"}
+
+
 def resolve_reference(
     ref: Optional[str],
     *,
@@ -449,8 +454,12 @@ def resolve_reference(
     A reference decides what the process reads (``file:`` any readable file, ``env:`` any
     variable) and the value then goes wherever the setting feeds it, so resolve references
     only from settings you trust. A scheme written in the wrong case or after a space
-    (``ENV:X``, `` env:X``), or with a space after its colon (``env: X``), is refused
-    rather than taken as a literal secret or a name that quietly finds nothing.
+    (``ENV:X``, `` env:X``), or with a space or an invisible character (a zero-width
+    space) at either end of what follows its colon (``env: X``, ``env:X ``), is refused
+    rather than taken as a literal secret or a name that quietly finds nothing. That is a
+    mistake in the setting, so it raises with ``required=False`` too, and it holds for the
+    schemes a caller adds (``cmd: echo``). Write ``literal:env: X`` for a secret that
+    really reads so.
 
     When the reference names something that is absent, raise ``error(message)``
     (default :class:`MissingCredentialError`), the message saying where it looked, or
@@ -489,15 +498,26 @@ def resolve_reference(
             )
         if not sep or resolver is None:
             return ref
-        if rest[:1].isspace():
-            raise error(
-                f"{what}: {ref.partition(':')[0] + ':'!r} looks like a reference but has "
-                f"a space after the colon (write {scheme}:NAME)"
-            )
+        for char, where in ((rest[:1], "after the colon"), (rest[-1:], "at its end")):
+            if _is_blank(char):
+                raise error(
+                    f"{what}: {scheme + ':'!r} looks like a reference but has "
+                    f"{'a space' if char.isspace() else 'an invisible character'} {where} "
+                    f"(write {scheme}:{_REFERENCE_PLACEHOLDERS.get(scheme, 'VALUE')})"
+                )
         value, where = resolver(rest)
     if value is None and required:
         raise error(f"{what}: nothing found in {where}")
     return value
+
+
+def _is_blank(char: str) -> bool:
+    """White space, or a character that shows nothing (a zero-width space, a byte order mark).
+
+    >>> [_is_blank(c) for c in (" ", "\\u200b", "\\ufeff", "x", "")]
+    [True, True, True, False, False]
+    """
+    return bool(char) and (char.isspace() or unicodedata.category(char) == "Cf")
 
 
 def _first_env(names: list) -> Optional[str]:
