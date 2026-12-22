@@ -492,9 +492,10 @@ def resolve_reference(
         if sep and scheme == "literal":
             return rest
         resolver = known.get(scheme)
-        shown = "".join(c for c in scheme if not _is_blank(c))
-        if sep and resolver is None and shown.lower() in {*known, "literal"}:
-            hidden = [c for c in scheme if _is_blank(c) and not c.isspace()]
+        hidden = [c for c in scheme if _is_hidden(c)]
+        shown = "".join(c for c in scheme if c not in hidden)
+        names = {name.strip().lower() for name in (*known, "literal")}
+        if sep and resolver is None and shown.strip().lower() in names:
             why = (
                 f"has an invisible character ({', '.join(f'U+{ord(c):04X}' for c in hidden)}) "
                 "before the colon"
@@ -534,6 +535,20 @@ def _is_blank(char: str) -> bool:
     """
     return bool(char) and (
         char.isspace() or char in _SHOWS_NOTHING or unicodedata.category(char) == "Cf"
+    )
+
+
+def _is_hidden(char: str) -> bool:
+    """Whether *char*, in the name of a scheme, is there without being seen: as
+    :func:`_is_blank` but for white space, with control characters and variation selectors.
+
+    >>> [_is_hidden(c) for c in ("\\ufeff", "\\x00", "\\ufe0f", " ", "e")]
+    [True, True, True, False, False]
+    """
+    return not char.isspace() and (
+        _is_blank(char)
+        or unicodedata.category(char) == "Cc"
+        or "VARIATION SELECTOR" in unicodedata.name(char, "")
     )
 
 

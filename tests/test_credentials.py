@@ -307,6 +307,7 @@ def test_a_space_or_an_invisible_character_at_either_end_is_refused(ref, write):
 @pytest.mark.parametrize("ref", [
     "\ufeffenv:HUNTER2", "\u200benv:HUNTER2", "env\u200b:HUNTER2", "e\u2060nv:HUNTER2",
     "\u3164File:HUNTER2", " \ufeffkeychain:HUNTER2", "\ufeffliteral:HUNTER2",
+    "env\ufe0f:HUNTER2", "env\x00:HUNTER2", "\x1benv:HUNTER2",
 ])
 @pytest.mark.parametrize("required", [True, False])
 def test_an_invisible_character_before_the_colon_is_refused_not_sent(ref, required):
@@ -314,6 +315,21 @@ def test_an_invisible_character_before_the_colon_is_refused_not_sent(ref, requir
         resolve_reference(ref, required=required)
     said = str(caught.value)
     assert "before the colon" in said and "U+" in said and "HUNTER2" not in said
+
+
+def test_a_scheme_a_caller_adds_is_known_in_any_case_and_with_a_space():
+    schemes = {"my scheme": lambda rest: (rest, "x"), "Vault": lambda rest: (rest, "x")}
+    assert resolve_reference("my scheme:a", schemes=schemes) == "a"
+    assert resolve_reference("Vault:a", schemes=schemes) == "a"
+    for ref in ("My Scheme:a", " my scheme:a", "vault:a", "\ufeffVault:a"):
+        with pytest.raises(MissingCredentialError, match="looks like a reference scheme"):
+            resolve_reference(ref, schemes=schemes)
+    assert resolve_reference("e nv:a") == "e nv:a"  # a space inside is no near miss
+
+
+def test_the_message_shows_the_space_that_is_in_the_way():
+    with pytest.raises(MissingCredentialError, match=r"'\\xa0env' looks like"):
+        resolve_reference("\xa0env:X")
 
 
 def test_a_secret_with_an_odd_character_that_names_no_scheme_is_itself(tmp_path):
