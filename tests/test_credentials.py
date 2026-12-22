@@ -281,6 +281,32 @@ def test_a_space_after_the_scheme_colon_is_refused():
     assert resolve_reference("literal: kept as is") == " kept as is"
 
 
+@pytest.mark.parametrize("ref, write", [
+    ("env:HOME ", "env:NAME"),
+    ("env:HOME\n", "env:NAME"),
+    ("env:\u200bHOME", "env:NAME"),
+    ("env:HOME\ufeff", "env:NAME"),
+    ("keychain:svc ", "keychain:SERVICE"),
+    ("file:/x\t", "file:PATH"),
+    ("file: /x", "file:PATH"),
+    ("cmd: echo", "cmd:VALUE"),
+])
+def test_a_space_or_an_invisible_character_at_either_end_is_refused(ref, write):
+    from ocracy.kit.credentials import REFERENCE_SCHEMES
+
+    schemes = {**REFERENCE_SCHEMES, "cmd": lambda rest: (rest, "a command")}
+    for required in (True, False):
+        with pytest.raises(MissingCredentialError, match=rf"write {write}\)"):
+            resolve_reference(ref, schemes=schemes, required=required)
+    assert resolve_reference("literal:" + ref) == ref
+
+
+def test_a_space_inside_a_reference_is_part_of_the_name(tmp_path):
+    secret = tmp_path / "my key.txt"
+    secret.write_text("s3cret\n")
+    assert resolve_reference(f"file:{secret}") == "s3cret"
+
+
 def test_a_near_miss_scheme_is_refused_and_literal_escapes():
     for ref in ("ENV:HOME", " env:HOME", "File:/x"):
         with pytest.raises(MissingCredentialError, match="looks like a reference scheme"):
