@@ -286,6 +286,9 @@ def test_a_space_after_the_scheme_colon_is_refused():
     ("env:HOME\n", "env:NAME"),
     ("env:\u200bHOME", "env:NAME"),
     ("env:HOME\ufeff", "env:NAME"),
+    ("env:HOME\u2800", "env:NAME"),
+    ("env:HOME\u3164", "env:NAME"),
+    ("env:HOME\u034f", "env:NAME"),
     ("keychain:svc ", "keychain:SERVICE"),
     ("file:/x\t", "file:PATH"),
     ("file: /x", "file:PATH"),
@@ -299,6 +302,26 @@ def test_a_space_or_an_invisible_character_at_either_end_is_refused(ref, write):
         with pytest.raises(MissingCredentialError, match=rf"write {write}\)"):
             resolve_reference(ref, schemes=schemes, required=required)
     assert resolve_reference("literal:" + ref) == ref
+
+
+@pytest.mark.parametrize("ref", [
+    "\ufeffenv:HUNTER2", "\u200benv:HUNTER2", "env\u200b:HUNTER2", "e\u2060nv:HUNTER2",
+    "\u3164File:HUNTER2", " \ufeffkeychain:HUNTER2", "\ufeffliteral:HUNTER2",
+])
+@pytest.mark.parametrize("required", [True, False])
+def test_an_invisible_character_before_the_colon_is_refused_not_sent(ref, required):
+    with pytest.raises(MissingCredentialError, match="invisible character") as caught:
+        resolve_reference(ref, required=required)
+    said = str(caught.value)
+    assert "before the colon" in said and "U+" in said and "HUNTER2" not in said
+
+
+def test_a_secret_with_an_odd_character_that_names_no_scheme_is_itself(tmp_path):
+    for secret in ("\ufeffabc:def", "environment\u200b:x", "\u3164", "\ufeffenv"):
+        assert resolve_reference(secret) == secret
+    emoji = tmp_path / "key \u2764\ufe0f"  # the name ends in a variation selector
+    emoji.write_text("s3cret\n")
+    assert resolve_reference(f"file:{emoji}") == "s3cret"
 
 
 def test_a_space_inside_a_reference_is_part_of_the_name(tmp_path):

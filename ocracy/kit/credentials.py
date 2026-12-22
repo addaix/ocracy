@@ -454,8 +454,9 @@ def resolve_reference(
     A reference decides what the process reads (``file:`` any readable file, ``env:`` any
     variable) and the value then goes wherever the setting feeds it, so resolve references
     only from settings you trust. A scheme written in the wrong case or after a space
-    (``ENV:X``, `` env:X``), or with a space or an invisible character (a zero-width
-    space) at either end of what follows its colon (``env: X``, ``env:X ``), is refused
+    (``ENV:X``, `` env:X``), with an invisible character (a byte order mark, a zero-width
+    space) before its colon, or with a space or an invisible character at either end of
+    what follows the colon (``env: X``, ``env:X ``), is refused
     rather than taken as a literal secret or a name that quietly finds nothing. That is a
     mistake in the setting, so it raises with ``required=False`` too, and it holds for the
     schemes a caller adds (``cmd: echo``). Write ``literal:env: X`` for a secret that
@@ -491,10 +492,18 @@ def resolve_reference(
         if sep and scheme == "literal":
             return rest
         resolver = known.get(scheme)
-        if sep and resolver is None and scheme.strip().lower() in {*known, "literal"}:
+        shown = "".join(c for c in scheme if not _is_blank(c))
+        if sep and resolver is None and shown.lower() in {*known, "literal"}:
+            hidden = [c for c in scheme if _is_blank(c) and not c.isspace()]
+            why = (
+                f"has an invisible character ({', '.join(f'U+{ord(c):04X}' for c in hidden)}) "
+                "before the colon"
+                if hidden
+                else "is not spelled exactly"
+            )
             raise error(
-                f"{what}: {scheme!r} looks like a reference scheme but is not "
-                f"spelled exactly (known: {', '.join(sorted({*known, 'literal'}))})"
+                f"{what}: {shown!r} looks like a reference scheme but {why} "
+                f"(known: {', '.join(sorted({*known, 'literal'}))})"
             )
         if not sep or resolver is None:
             return ref
@@ -511,13 +520,21 @@ def resolve_reference(
     return value
 
 
+#: Characters that show nothing though Unicode calls them letters, marks or symbols: the
+#: combining grapheme joiner, the Hangul fillers, the empty Braille pattern. Variation
+#: selectors are left out: a file name may end in an emoji that has one.
+_SHOWS_NOTHING = frozenset("\u034f\u115f\u1160\u2800\u3164\uffa0")
+
+
 def _is_blank(char: str) -> bool:
     """White space, or a character that shows nothing (a zero-width space, a byte order mark).
 
-    >>> [_is_blank(c) for c in (" ", "\\u200b", "\\ufeff", "x", "")]
-    [True, True, True, False, False]
+    >>> [_is_blank(c) for c in (" ", "\\u200b", "\\ufeff", "\\u3164", "x", "")]
+    [True, True, True, True, False, False]
     """
-    return bool(char) and (char.isspace() or unicodedata.category(char) == "Cf")
+    return bool(char) and (
+        char.isspace() or char in _SHOWS_NOTHING or unicodedata.category(char) == "Cf"
+    )
 
 
 def _first_env(names: list) -> Optional[str]:
