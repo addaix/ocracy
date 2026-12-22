@@ -308,6 +308,7 @@ def test_a_space_or_an_invisible_character_at_either_end_is_refused(ref, write):
     "\ufeffenv:HUNTER2", "\u200benv:HUNTER2", "env\u200b:HUNTER2", "e\u2060nv:HUNTER2",
     "\u3164File:HUNTER2", " \ufeffkeychain:HUNTER2", "\ufeffliteral:HUNTER2",
     "env\ufe0f:HUNTER2", "env\x00:HUNTER2", "\x1benv:HUNTER2",
+    "e\x1fnv:HUNTER2", "env\x85:HUNTER2",
 ])
 @pytest.mark.parametrize("required", [True, False])
 def test_an_invisible_character_before_the_colon_is_refused_not_sent(ref, required):

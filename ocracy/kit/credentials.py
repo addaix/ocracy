@@ -540,14 +540,14 @@ def _is_blank(char: str) -> bool:
 
 def _is_hidden(char: str) -> bool:
     """Whether *char*, in the name of a scheme, is there without being seen: as
-    :func:`_is_blank` but for white space, with control characters and variation selectors.
+    :func:`_is_blank` but for spaces, with control characters and variation selectors.
 
-    >>> [_is_hidden(c) for c in ("\\ufeff", "\\x00", "\\ufe0f", " ", "e")]
+    >>> [_is_hidden(c) for c in ("\\ufeff", "\\x1f", "\\ufe0f", " ", "e")]
     [True, True, True, False, False]
     """
-    return not char.isspace() and (
-        _is_blank(char)
-        or unicodedata.category(char) == "Cc"
+    return (
+        unicodedata.category(char) == "Cc"
+        or (_is_blank(char) and not char.isspace())
         or "VARIATION SELECTOR" in unicodedata.name(char, "")
     )
 
