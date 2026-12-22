@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-21T19:51:24Z",
+  "built_at": "2026-12-22T02:44:31Z",
   "package": {
     "name": "ocracy",
-    "version": "0.1.28",
+    "version": "0.1.29",
     "display_name": "ocracy",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "e56dfb545d5ded1122d40c24876149db434340df",
-    "short_commit": "e56dfb5",
+    "commit": "c9147a46960e74882a9130f3f77cea138625d64f",
+    "short_commit": "c9147a4",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/addaix/ocracy",
-    "commit_url": "https://github.com/addaix/ocracy/commit/e56dfb545d5ded1122d40c24876149db434340df",
+    "commit_url": "https://github.com/addaix/ocracy/commit/c9147a46960e74882a9130f3f77cea138625d64f",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "addaix/ocracy",
-    "sha": "e56dfb545d5ded1122d40c24876149db434340df",
+    "sha": "c9147a46960e74882a9130f3f77cea138625d64f",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "50884636050",
-    "run_url": "https://github.com/addaix/ocracy/actions/runs/50884636050",
+    "run_id": "50956215824",
+    "run_url": "https://github.com/addaix/ocracy/actions/runs/50956215824",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -61,15 +61,13 @@
   "pypi": {
     "checked": true,
     "latest": "0.1.29",
-    "relation": "behind",
+    "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/addaix/ocracy && cd ocracy\ngit checkout e56dfb545d5ded1122d40c24876149db434340df\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/addaix/ocracy && cd ocracy\ngit checkout c9147a46960e74882a9130f3f77cea138625d64f\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": false,
-    "notes": [
-      "The documented version (0.1.28) is behind the latest release on PyPI (0.1.29): `pip install ocracy` gives newer code than these docs describe."
-    ]
+    "aligned": true,
+    "notes": []
   }
 }

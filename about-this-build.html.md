@@ -1,17 +1,15 @@
 # About this build
 
-This documentation was built on **2026-12-21 19:51 UTC** from commit e56dfb5 on branch main, for **ocracy 0.1.28** (from pyproject.toml).
+This documentation was built on **2026-12-22 02:44 UTC** from commit c9147a4 on branch main, for **ocracy 0.1.29** (from pyproject.toml).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.28) is behind the latest release on PyPI (0.1.29): `pip install ocracy` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | e56dfb545d5ded1122d40c24876149db434340df |
+| Commit              | c9147a46960e74882a9130f3f77cea138625d64f |
 | Branch              | main                                     |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -22,9 +20,9 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | addaix/ocracy                                                                 |
-| Run          | 50884636050                                                                   |
+| Run          | 50956215824                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | e56dfb545d5ded1122d40c24876149db434340df (in the history of the built commit) |
+| Event commit | c9147a46960e74882a9130f3f77cea138625d64f (in the history of the built commit) |
 
 ## Tools
 
@@ -49,13 +47,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.1.29, newer than the documented version (0.1.28).
+Latest release: 0.1.29, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/addaix/ocracy && cd ocracy
-git checkout e56dfb545d5ded1122d40c24876149db434340df
+git checkout c9147a46960e74882a9130f3f77cea138625d64f
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

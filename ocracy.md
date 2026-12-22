@@ -1,4 +1,4 @@
-> built 2026-12-21 19:51 UTC from e56dfb5 (main) · ocracy 0.1.28. Details: build_info.json
+> built 2026-12-22 02:44 UTC from c9147a4 (main) · ocracy 0.1.29. Details: build_info.json
 
 # index.html.md
 
@@ -2728,8 +2728,12 @@ The value a configuration string names: where a secret lives, or the value itsel
 A reference decides what the process reads (`file:` any readable file, `env:` any
 variable) and the value then goes wherever the setting feeds it, so resolve references
 only from settings you trust. A scheme written in the wrong case or after a space
-(`ENV:X`, \`\` env:X\`\`), or with a space after its colon (`env: X`), is refused
-rather than taken as a literal secret or a name that quietly finds nothing.
+(`ENV:X`, \`\` env:X\`\`), or with a space or an invisible character (a zero-width
+space) at either end of what follows its colon (`env: X`, `env:X ``), is refused
+rather than taken as a literal secret or a name that quietly finds nothing. That is a
+mistake in the setting, so it raises with ``required=False` too, and it holds for the
+schemes a caller adds (`cmd: echo`). Write `literal:env: X` for a secret that
+really reads so.
 
 When the reference names something that is absent, raise `error(message)`
 (default [`MissingCredentialError`](_autosummary/ocracy.kit.html.md#ocracy.kit.MissingCredentialError)), the message saying where it looked, or
@@ -3144,8 +3148,12 @@ The value a configuration string names: where a secret lives, or the value itsel
 A reference decides what the process reads (`file:` any readable file, `env:` any
 variable) and the value then goes wherever the setting feeds it, so resolve references
 only from settings you trust. A scheme written in the wrong case or after a space
-(`ENV:X`, \`\` env:X\`\`), or with a space after its colon (`env: X`), is refused
-rather than taken as a literal secret or a name that quietly finds nothing.
+(`ENV:X`, \`\` env:X\`\`), or with a space or an invisible character (a zero-width
+space) at either end of what follows its colon (`env: X`, `env:X ``), is refused
+rather than taken as a literal secret or a name that quietly finds nothing. That is a
+mistake in the setting, so it raises with ``required=False` too, and it holds for the
+schemes a caller adds (`cmd: echo`). Write `literal:env: X` for a secret that
+really reads so.
 
 When the reference names something that is absent, raise `error(message)`
 (default [`MissingCredentialError`](_autosummary/ocracy.kit.credentials.html.md#ocracy.kit.credentials.MissingCredentialError)), the message saying where it looked, or
@@ -4563,18 +4571,16 @@ This site publishes the same documentation in forms that fit an agent’s contex
 
 # About this build
 
-This documentation was built on **2026-12-21 19:51 UTC** from commit e56dfb5 on branch main, for **ocracy 0.1.28** (from pyproject.toml).
+This documentation was built on **2026-12-22 02:44 UTC** from commit c9147a4 on branch main, for **ocracy 0.1.29** (from pyproject.toml).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.28) is behind the latest release on PyPI (0.1.29): `pip install ocracy` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | e56dfb545d5ded1122d40c24876149db434340df |
+| Commit              | c9147a46960e74882a9130f3f77cea138625d64f |
 | Branch              | main                                     |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -4585,9 +4591,9 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | addaix/ocracy                                                                 |
-| Run          | 50884636050                                                                   |
+| Run          | 50956215824                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | e56dfb545d5ded1122d40c24876149db434340df (in the history of the built commit) |
+| Event commit | c9147a46960e74882a9130f3f77cea138625d64f (in the history of the built commit) |
 
 ## Tools
 
@@ -4612,13 +4618,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.1.29, newer than the documented version (0.1.28).
+Latest release: 0.1.29, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/addaix/ocracy && cd ocracy
-git checkout e56dfb545d5ded1122d40c24876149db434340df
+git checkout c9147a46960e74882a9130f3f77cea138625d64f
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

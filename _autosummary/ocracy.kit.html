@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=34399df3"></script>
+    <script src="../_static/documentation_options.js?v=904119ea"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.28" />
+  <meta name="docsearch:version" content="0.1.29" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1050,8 +1050,12 @@ current directory, never overriding) and look again.</p></li>
 <p>A reference decides what the process reads (<code class="docutils literal notranslate"><span class="pre">file:</span></code> any readable file, <code class="docutils literal notranslate"><span class="pre">env:</span></code> any
 variable) and the value then goes wherever the setting feeds it, so resolve references
 only from settings you trust. A scheme written in the wrong case or after a space
-(<code class="docutils literal notranslate"><span class="pre">ENV:X</span></code>, `` env:X``), or with a space after its colon (<code class="docutils literal notranslate"><span class="pre">env:</span> <span class="pre">X</span></code>), is refused
-rather than taken as a literal secret or a name that quietly finds nothing.</p>
+(<code class="docutils literal notranslate"><span class="pre">ENV:X</span></code>, `` env:X``), or with a space or an invisible character (a zero-width
+space) at either end of what follows its colon (<code class="docutils literal notranslate"><span class="pre">env:</span> <span class="pre">X</span></code>, <code class="docutils literal notranslate"><span class="pre">env:X</span> <span class="pre">``),</span> <span class="pre">is</span> <span class="pre">refused</span>
+<span class="pre">rather</span> <span class="pre">than</span> <span class="pre">taken</span> <span class="pre">as</span> <span class="pre">a</span> <span class="pre">literal</span> <span class="pre">secret</span> <span class="pre">or</span> <span class="pre">a</span> <span class="pre">name</span> <span class="pre">that</span> <span class="pre">quietly</span> <span class="pre">finds</span> <span class="pre">nothing.</span> <span class="pre">That</span> <span class="pre">is</span> <span class="pre">a</span>
+<span class="pre">mistake</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">setting,</span> <span class="pre">so</span> <span class="pre">it</span> <span class="pre">raises</span> <span class="pre">with</span> <span class="pre">``required=False</span></code> too, and it holds for the
+schemes a caller adds (<code class="docutils literal notranslate"><span class="pre">cmd:</span> <span class="pre">echo</span></code>). Write <code class="docutils literal notranslate"><span class="pre">literal:env:</span> <span class="pre">X</span></code> for a secret that
+really reads so.</p>
 <p>When the reference names something that is absent, raise <code class="docutils literal notranslate"><span class="pre">error(message)</span></code>
 (default <a class="reference internal" href="#ocracy.kit.MissingCredentialError" title="ocracy.kit.MissingCredentialError"><code class="xref py py-class docutils literal notranslate"><span class="pre">MissingCredentialError</span></code></a>), the message saying where it looked, or
 return <code class="docutils literal notranslate"><span class="pre">None</span></code> with <code class="docutils literal notranslate"><span class="pre">required=False</span></code>. <code class="docutils literal notranslate"><span class="pre">schemes</span></code> replaces <code class="xref py py-data docutils literal notranslate"><span class="pre">REFERENCE_SCHEMES</span></code>
