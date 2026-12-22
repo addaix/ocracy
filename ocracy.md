@@ -1,4 +1,4 @@
-> built 2026-12-22 02:44 UTC from c9147a4 (main) · ocracy 0.1.29. Details: build_info.json
+> built 2026-12-22 14:36 UTC from 39946c5 (main) · ocracy 0.1.30. Details: build_info.json
 
 # index.html.md
 
@@ -2728,8 +2728,9 @@ The value a configuration string names: where a secret lives, or the value itsel
 A reference decides what the process reads (`file:` any readable file, `env:` any
 variable) and the value then goes wherever the setting feeds it, so resolve references
 only from settings you trust. A scheme written in the wrong case or after a space
-(`ENV:X`, \`\` env:X\`\`), or with a space or an invisible character (a zero-width
-space) at either end of what follows its colon (`env: X`, `env:X ``), is refused
+(`ENV:X`, \`\` env:X\`\`), with an invisible character (a byte order mark, a zero-width
+space) before its colon, or with a space or an invisible character at either end of
+what follows the colon (`env: X`, `env:X ``), is refused
 rather than taken as a literal secret or a name that quietly finds nothing. That is a
 mistake in the setting, so it raises with ``required=False` too, and it holds for the
 schemes a caller adds (`cmd: echo`). Write `literal:env: X` for a secret that
@@ -3148,8 +3149,9 @@ The value a configuration string names: where a secret lives, or the value itsel
 A reference decides what the process reads (`file:` any readable file, `env:` any
 variable) and the value then goes wherever the setting feeds it, so resolve references
 only from settings you trust. A scheme written in the wrong case or after a space
-(`ENV:X`, \`\` env:X\`\`), or with a space or an invisible character (a zero-width
-space) at either end of what follows its colon (`env: X`, `env:X ``), is refused
+(`ENV:X`, \`\` env:X\`\`), with an invisible character (a byte order mark, a zero-width
+space) before its colon, or with a space or an invisible character at either end of
+what follows the colon (`env: X`, `env:X ``), is refused
 rather than taken as a literal secret or a name that quietly finds nothing. That is a
 mistake in the setting, so it raises with ``required=False` too, and it holds for the
 schemes a caller adds (`cmd: echo`). Write `literal:env: X` for a secret that
@@ -4571,7 +4573,7 @@ This site publishes the same documentation in forms that fit an agent’s contex
 
 # About this build
 
-This documentation was built on **2026-12-22 02:44 UTC** from commit c9147a4 on branch main, for **ocracy 0.1.29** (from pyproject.toml).
+This documentation was built on **2026-12-22 14:36 UTC** from commit 39946c5 on branch main, for **ocracy 0.1.30** (from pyproject.toml).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -4580,7 +4582,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | c9147a46960e74882a9130f3f77cea138625d64f |
+| Commit              | 39946c5faa797a4258e88214f3f3924d4522b1c0 |
 | Branch              | main                                     |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -4591,9 +4593,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | addaix/ocracy                                                                 |
-| Run          | 50956215824                                                                   |
+| Run          | 51083936515                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | c9147a46960e74882a9130f3f77cea138625d64f (in the history of the built commit) |
+| Event commit | 39946c5faa797a4258e88214f3f3924d4522b1c0 (in the history of the built commit) |
 
 ## Tools
 
@@ -4618,13 +4620,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.1.29, the same as the documented version.
+Latest release: 0.1.30, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/addaix/ocracy && cd ocracy
-git checkout c9147a46960e74882a9130f3f77cea138625d64f
+git checkout 39946c5faa797a4258e88214f3f3924d4522b1c0
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

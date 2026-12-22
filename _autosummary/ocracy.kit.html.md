@@ -455,8 +455,9 @@ The value a configuration string names: where a secret lives, or the value itsel
 A reference decides what the process reads (`file:` any readable file, `env:` any
 variable) and the value then goes wherever the setting feeds it, so resolve references
 only from settings you trust. A scheme written in the wrong case or after a space
-(`ENV:X`, \`\` env:X\`\`), or with a space or an invisible character (a zero-width
-space) at either end of what follows its colon (`env: X`, `env:X ``), is refused
+(`ENV:X`, \`\` env:X\`\`), with an invisible character (a byte order mark, a zero-width
+space) before its colon, or with a space or an invisible character at either end of
+what follows the colon (`env: X`, `env:X ``), is refused
 rather than taken as a literal secret or a name that quietly finds nothing. That is a
 mistake in the setting, so it raises with ``required=False` too, and it holds for the
 schemes a caller adds (`cmd: echo`). Write `literal:env: X` for a secret that
