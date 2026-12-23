@@ -140,7 +140,7 @@ From simplest to most powerful — reach for the next tier only when you need it
 
 <!-- wads-docs: skip - fragment: img is the reader's -->
 ```python
-ocracy.ocr(img)  # 1. facade, default (installed) backend
+ocracy.ocr(img)  # 1. facade, default (installed, local) backend
 ocracy.ocr(img, backend="easyocr", languages=["en", "fr"])
 ocracy.services.tesseract.read(img, psm=6)  # 2. pick a backend explicitly
 ocracy.services.tesseract.adapter  # 3. the raw engine adapter, full control

@@ -9,7 +9,7 @@ pricing, language coverage, and quirks. ocracy gives you:
    back no matter which backend ran::
 
        import ocracy
-       result = ocracy.ocr("scan.png")          # default (first installed) backend
+       result = ocracy.ocr("scan.png")          # default (first installed local) backend
        print(result)                            # -> the recognized text
        result = ocracy.ocr("scan.png", backend="easyocr", languages=["en", "fr"])
 
@@ -256,7 +256,8 @@ def ocr(
     Args:
         image: A path, ``http(s)`` URL, ``bytes``, PIL image, or numpy array.
         backend: Backend id (see :func:`list_backends`). Defaults to the first
-            *installed* implemented backend (see :func:`get_default_backend`).
+            *installed* local backend (see :func:`get_default_backend`); a remote
+            service must be named.
         rotations: Optional CCW angles (multiples of 90, e.g. ``(0, 90, 270)``)
             to read at; works for any backend. Boxes come back in the original
             image's pixels and duplicates across rotations are merged by box

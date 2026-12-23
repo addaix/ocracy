@@ -85,15 +85,21 @@ def _load_adapter(backend_id: str):
         adapter_cls = getattr(adapter_mod, "Adapter")
         entry["adapter"] = adapter_cls(config)
     except ImportError as e:
-        pip_install = config.get("pip_install", backend_id)
-        raise ImportError(
-            f"Backend {backend_id!r} requires: pip install {pip_install}\n"
-            f"Full install guidance (the ocracy extra, system deps, GPU, weights): "
-            f"ocracy.requirements({backend_id!r}).instructions()  "
-            f"or: ocracy install {backend_id}\n"
-            f"Original error: {e}"
-        ) from e
+        raise _missing_dependency(backend_id, e) from e
     return entry["adapter"]
+
+
+def _missing_dependency(backend_id: str, error: ImportError) -> ImportError:
+    """The error that says how to install what ``backend_id`` needs."""
+    pip_install = _registry[backend_id]["config"].get("pip_install", backend_id)
+    return ImportError(
+        f"Backend {backend_id!r} requires: pip install {pip_install}\n"
+        f"Full install guidance (the ocracy extra, system deps, GPU, weights): "
+        f"ocracy.requirements({backend_id!r}).instructions()  "
+        f"or: ocracy install {backend_id}\n"
+        f"To use another backend, name it: backend=...\n"
+        f"Original error: {error}"
+    )
 
 
 def _is_available(backend_id: str) -> bool:
@@ -202,19 +208,25 @@ def get_default_backend(
 ) -> str:
     """Pick a sensible default backend id for a capability.
 
+    Only **local** engines (``is_local`` and not ``is_remote`` in their config) are
+    considered; a remote service is used when it is named (``backend=...``).
+
     Strategy (OCR-tuned): prefer a backend explicitly flagged ``default_for`` the
     capability *and* available (or installed but lacking something else, such as a
     binary: its error says what); then any available backend
     for the capability; then — if ``require_available`` is False or nothing is
-    installed — the first registered candidate (using it will raise a helpful
+    installed — the first registered local candidate (using it will raise a helpful
     install error).
     """
     _discover_backends()
-    candidates = list_backends(capability)
+    candidates = [bid for bid in list_backends(capability) if _is_local(bid)]
     if not candidates:
+        remote = ", ".join(list_backends(capability))
+        if not remote:
+            raise ValueError(f"No backend has the capability {capability!r}.")
         raise ValueError(
-            f"No backends implemented for capability {capability!r}. "
-            f"Install/implement one, e.g. pip install 'ocracy[tesseract]'."
+            f"No local backend is implemented for capability {capability!r}: "
+            f"name a backend (backend=...). Remote ones that have it: {remote}."
         )
 
     flagged = [
@@ -230,14 +242,20 @@ def get_default_backend(
         for bid in flagged:
             config = _registry[bid]["config"]
             if _is_importable(config) and not _passes_ready_check(config):
-                # Installed, but something else is missing: its own error says what.
-                # Another backend here could be a remote, paid one, chosen unasked.
+                # Installed, but something else is missing: its own error says what,
+                # which is more use than a silent switch to another engine.
                 return bid
         for bid in candidates:
             if _is_available(bid):
                 return bid
     # Fall back to a declared default, else the first candidate.
     return flagged[0] if flagged else candidates[0]
+
+
+def _is_local(backend_id: str) -> bool:
+    """Whether a backend runs on this machine; one that does not say so counts as not."""
+    config = _registry[backend_id]["config"]
+    return bool(config.get("is_local")) and not config.get("is_remote")
 
 
 def clear_registry() -> None:
