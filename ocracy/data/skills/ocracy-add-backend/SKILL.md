@@ -62,6 +62,7 @@ replace.
 
 ### 3. Fill `config.py`
 - Set `import_name` to the module used to probe availability (e.g. `easyocr`).
+- If the import is not enough to run (a system binary), set `ready_check` to a function of no argument that says whether the rest is there; see `tesseract`.
 - Set `is_local`/`is_remote`, and `capabilities` for anything beyond plain
   `read` (`"tables"`, `"math"`, `"handwriting"`, `"layout"`, `"barcodes"`).
 - Set `default_for: ["read"]` only if this should be a default engine.

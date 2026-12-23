@@ -25,6 +25,7 @@ backends get called.
 
 from __future__ import annotations
 
+import os
 from typing import Any, Dict, Iterable, List, Optional
 
 __all__ = [
@@ -55,7 +56,8 @@ def is_set_up(backend_id: str) -> bool:
     """Ready to run here & now.
 
     Requires the engine/client to be importable (local *and* remote), and — for a
-    remote backend — its (primary) credential env var to resolve. So a remote
+    remote backend — its (primary) credential env var to resolve, and what goes with
+    it (an endpoint, an app id) to be in the environment. So a remote
     whose key is set but whose client library isn't installed is *not* set up
     (it couldn't actually run). Returns False for ledger-only backends.
     """
@@ -69,18 +71,20 @@ def is_set_up(backend_id: str) -> bool:
     cfg = registry.get_config(backend_id)
     if cfg.get("is_remote") and not cfg.get("is_local"):
         # Remote also needs its credential present.
-        from ocracy.credentials import resolve_credential
+        from ocracy.credentials import PROVIDER_ALSO_REQUIRES, resolve_credential
 
+        provider = cfg.get("credential_provider") or backend_id
         try:
-            return bool(
+            has_key = bool(
                 resolve_credential(
-                    cfg.get("credential_provider") or backend_id,
-                    env_var=cfg.get("api_env_var") or None,
-                    required=False,
+                    provider, env_var=cfg.get("api_env_var") or None, required=False
                 )
             )
         except Exception:
             return False
+        return has_key and all(
+            os.environ.get(name) for name in PROVIDER_ALSO_REQUIRES.get(provider, ())
+        )
     return True
 
 

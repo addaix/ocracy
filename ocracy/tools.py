@@ -220,7 +220,7 @@ def install(backend_id: str, *, gpu: bool = False, yes: bool = False):
         if ok:
             return f"Installed — '{backend_id}' is ready. ✓"
         return (
-            f"pip exit {res['returncode']}; '{backend_id}' still not importable.\n"
+            f"pip exit {res['returncode']}; '{backend_id}' is still not usable.\n"
             + res["requirements"].instructions()
         )
     return res.get("message") or res["requirements"].instructions()

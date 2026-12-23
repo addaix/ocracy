@@ -97,27 +97,42 @@ def _load_adapter(backend_id: str):
 
 
 def _is_available(backend_id: str) -> bool:
-    """Cheap probe: can this backend's primary dependency be imported?
+    """Cheap probe: can this backend's primary dependency be imported, and is what it
+    needs besides (the config's ``ready_check``, e.g. for a system binary) there?
 
-    Uses ``import_name`` from the config without instantiating the adapter, so it
-    is safe to call for every backend during default selection.
+    Uses the config without instantiating the adapter, so it is safe to call for every
+    backend during default selection.
     """
     _discover_backends()
     entry = _registry.get(backend_id)
     if entry is None:
         return False
-    import_name = entry["config"].get("import_name")
+    return _is_importable(entry["config"]) and _passes_ready_check(entry["config"])
+
+
+def _is_importable(config: dict) -> bool:
+    import_name = config.get("import_name")
     if not import_name:
         # No declared import probe: assume available and let usage surface errors.
         return True
     # ``import_alternatives``: other packages that also provide the engine (an older install).
-    for name in (import_name, *entry["config"].get("import_alternatives", ())):
+    for name in (import_name, *config.get("import_alternatives", ())):
         try:
             importlib.import_module(name)
             return True
         except Exception:
             continue
     return False
+
+
+def _passes_ready_check(config: dict) -> bool:
+    ready_check = config.get("ready_check")
+    if ready_check is None:
+        return True
+    try:
+        return bool(ready_check())
+    except Exception:
+        return False
 
 
 # ---------------------------------------------------------------------------
