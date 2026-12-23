@@ -25,15 +25,18 @@ class Adapter(BaseOcrAdapter):
 
         from mistralai import Mistral
 
-        from ocracy.util import load_image_bytes
+        from ocracy.util import _image_upload
 
-        data = load_image_bytes(image)
+        data, media_type = _image_upload(image)
         b64 = base64.b64encode(data).decode("ascii")
 
         client = Mistral(api_key=api_key)
         response = client.ocr.process(
             model=model,
-            document={"type": "image_url", "image_url": f"data:image/png;base64,{b64}"},
+            document={
+                "type": "image_url",
+                "image_url": f"data:{media_type};base64,{b64}",
+            },
         )
 
         pages = getattr(response, "pages", None) or []

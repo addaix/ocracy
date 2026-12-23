@@ -32,9 +32,9 @@ class Adapter(BaseOcrAdapter):
 
         from openai import OpenAI
 
-        from ocracy.util import load_image_bytes
+        from ocracy.util import _image_upload
 
-        data = load_image_bytes(image, fmt="PNG")
+        data, media_type = _image_upload(image)
         b64 = base64.b64encode(data).decode("ascii")
 
         client = OpenAI(api_key=api_key)
@@ -48,7 +48,7 @@ class Adapter(BaseOcrAdapter):
                         {"type": "text", "text": prompt or self.DEFAULT_PROMPT},
                         {
                             "type": "image_url",
-                            "image_url": {"url": f"data:image/png;base64,{b64}"},
+                            "image_url": {"url": f"data:{media_type};base64,{b64}"},
                         },
                     ],
                 }

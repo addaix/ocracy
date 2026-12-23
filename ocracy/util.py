@@ -22,6 +22,7 @@ from __future__ import annotations
 import contextlib
 import os
 import tempfile
+import warnings
 from pathlib import Path
 from typing import Iterator, Optional, Tuple
 
@@ -144,6 +145,56 @@ def load_image_bytes(image: ImageInput, *, fmt: str = "PNG") -> bytes:
     buf = io.BytesIO()
     pil.save(buf, format=fmt)
     return buf.getvalue()
+
+
+#: First bytes -> media type, of the formats that the vision services read.
+_MEDIA_TYPE_OF_MAGIC = {
+    b"\x89PNG\r\n\x1a\n": "image/png",
+    b"\xff\xd8\xff": "image/jpeg",
+    b"GIF87a": "image/gif",
+    b"GIF89a": "image/gif",
+}
+#: What Pillow can write as PNG; other modes (CMYK, YCbCr...) are converted first.
+_PNG_MODES = frozenset({"1", "L", "LA", "P", "RGB", "RGBA", "I;16"})
+
+
+def _image_media_type(data: bytes) -> Optional[str]:
+    """The media type of encoded image bytes, or None if the services don't read it.
+
+    >>> _image_media_type(b"\\xff\\xd8\\xff\\xe0...")
+    'image/jpeg'
+    """
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    return next((t for m, t in _MEDIA_TYPE_OF_MAGIC.items() if data.startswith(m)), None)
+
+
+def _image_upload(image: ImageInput) -> Tuple[bytes, str]:
+    """``(data, media type)`` of an image to send to a vision service.
+
+    The bytes of a PNG, JPEG, GIF or WebP are sent as they are; those of another image
+    (TIFF, BMP...) are encoded as PNG; of several pages, the first is sent, with a
+    warning. Without Pillow, or if it can't identify them, or if a PNG can't hold them
+    (pixels that are floats), they are sent as before, called a PNG: the service says
+    what is wrong.
+    """
+    data = load_image_bytes(image)
+    media_type = _image_media_type(data)
+    if media_type:
+        return data, media_type
+    try:
+        pil = to_pil(data)
+    except (ImportError, OSError):
+        return data, "image/png"
+    if pil.mode == "F":
+        return data, "image/png"
+    if (n_pages := getattr(pil, "n_frames", 1)) > 1:
+        warnings.warn(f"Only the first of the {n_pages} pages is read", stacklevel=2)
+    if pil.mode.startswith("I"):  # integers, in one of the byte orders
+        pil = pil.convert("I").convert("I;16")  # what a PNG holds; "RGB" has 8 bits
+    elif pil.mode not in _PNG_MODES:
+        pil = pil.convert("RGB")
+    return load_image_bytes(pil), "image/png"
 
 
 def ensure_file_path(image: ImageInput, *, suffix: str = ".png") -> Tuple[str, bool]:
