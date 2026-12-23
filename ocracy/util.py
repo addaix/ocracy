@@ -22,6 +22,7 @@ from __future__ import annotations
 import contextlib
 import os
 import tempfile
+import warnings
 from pathlib import Path
 from typing import Iterator, Optional, Tuple
 
@@ -154,7 +155,7 @@ _MEDIA_TYPE_OF_MAGIC = {
     b"GIF89a": "image/gif",
 }
 #: What Pillow can write as PNG; other modes (CMYK, YCbCr...) are converted first.
-_PNG_MODES = frozenset({"1", "L", "LA", "P", "RGB", "RGBA", "I", "I;16"})
+_PNG_MODES = frozenset({"1", "L", "LA", "P", "RGB", "RGBA", "I"})
 
 
 def _image_media_type(data: bytes) -> Optional[str]:
@@ -172,8 +173,9 @@ def _image_upload(image: ImageInput) -> Tuple[bytes, str]:
     """``(data, media type)`` of an image to send to a vision service.
 
     The bytes of a PNG, JPEG, GIF or WebP are sent as they are; those of another image
-    (TIFF, BMP...) are encoded as PNG. What Pillow can't identify is sent as before,
-    called a PNG, and it is for the service to say what is wrong with it.
+    (TIFF, BMP...) are encoded as PNG, which needs Pillow; of several pages, the first
+    is sent, with a warning. What Pillow can't identify, or what a PNG can't hold (pixels
+    that are floats), is sent as before, called a PNG: the service says what is wrong.
     """
     data = load_image_bytes(image)
     media_type = _image_media_type(data)
@@ -183,7 +185,13 @@ def _image_upload(image: ImageInput) -> Tuple[bytes, str]:
         pil = to_pil(data)
     except OSError:
         return data, "image/png"
-    if pil.mode not in _PNG_MODES:
+    if pil.mode == "F":
+        return data, "image/png"
+    if (n_pages := getattr(pil, "n_frames", 1)) > 1:
+        warnings.warn(f"Only the first of the {n_pages} pages is read", stacklevel=2)
+    if pil.mode.startswith("I;16"):
+        pil = pil.convert("I")  # 16 bits, which "RGB" would clip
+    elif pil.mode not in _PNG_MODES:
         pil = pil.convert("RGB")
     return load_image_bytes(pil), "image/png"
 

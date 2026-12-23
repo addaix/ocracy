@@ -88,3 +88,19 @@ def test_a_pil_image_is_sent_as_png(monkeypatch, sent_by):
 @engines
 def test_what_is_not_an_image_is_left_to_the_service(monkeypatch, sent_by):
     assert sent_by(monkeypatch, b"%PDF-1.7 ...") == ("image/png", b"%PDF-1.7 ...")
+
+
+def test_of_several_pages_the_first_is_sent_with_a_warning(monkeypatch):
+    buffer = io.BytesIO()
+    pages = [PIL_Image.new("L", (4, 3), color) for color in (10, 20)]
+    pages[0].save(buffer, format="TIFF", save_all=True, append_images=pages[1:])
+    with pytest.warns(UserWarning, match="first of the 2 pages"):
+        _, data = _sent_by_claude(monkeypatch, buffer.getvalue())
+    assert PIL_Image.open(io.BytesIO(data)).getpixel((0, 0)) == 10
+
+
+def test_sixteen_bit_pixels_are_kept(monkeypatch):
+    buffer = io.BytesIO()
+    PIL_Image.new("I;16", (4, 3), 40_000).save(buffer, format="TIFF")
+    _, data = _sent_by_claude(monkeypatch, buffer.getvalue())
+    assert PIL_Image.open(io.BytesIO(data)).getpixel((0, 0)) == 40_000
