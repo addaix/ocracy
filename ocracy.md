@@ -1,4 +1,4 @@
-> built 2026-12-23 18:00 UTC from 880ef57 (main) · ocracy 0.1.33. Details: build_info.json
+> built 2026-12-23 19:13 UTC from fb475ff (main) · ocracy 0.1.34. Details: build_info.json
 
 # index.html.md
 
@@ -170,7 +170,7 @@ ocracy backends --capability math
 ocracy status                                 # readiness table: all / implemented / set-up / tested
 ocracy status --level set_up --names          # one level + the "Name (website)" lists
 ocracy status --run-tests                     # also OCR-test set-up backends (real calls for remotes)
-ocracy benchmark my_scans/ --backends tesseract,easyocr   # CER / WER / seconds on a folder with truth.json
+ocracy benchmark my_scans/ --backends tesseract,easyocr   # CER / WER / seconds on a folder with truth.json (default: every installed local backend)
 ocracy find --local --free --handwriting      # browse/filter the ledger
 ocracy info google-vision                     # a backend's full record
 ocracy scaffold surya                          # start a new façade from the ledger
@@ -730,7 +730,8 @@ Run each backend over each image of `corpus` and score what it read.
   * **corpus** – `{image: reference text}`, or a folder with a `truth.json`
     (see `load_corpus()`).
   * **backends** ([`Iterable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)] | [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Backend ids (list, or comma-separated string). Default: every
-    implemented backend that is installed right now.
+    implemented **local** backend that is installed right now; a remote service
+    is scored when it is named.
   * **metric** ([`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)], [`float`](https://docs.python.org/3/builtins/functions.html#float)] | [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)], [`float`](https://docs.python.org/3/builtins/functions.html#float)]] | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – A `(reference, hypothesis) -> float` callable (column `score`) or a
     `{column: callable}` mapping. Default: `DFLT_METRICS` (`cer`, `wer`).
   * **read** ([`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – `(image, *, backend, **read_kwargs) -> OcrResult`; default [`ocracy.ocr()`](_autosummary/ocracy.html.md#ocracy.ocr).
@@ -4262,7 +4263,7 @@ Score backends on a labelled corpus (CER, WER, seconds per page).
 
 * **Parameters:**
   * **corpus** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – A folder holding `truth.json` ({image file name: reference text}), or that JSON file.
-  * **backends** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Comma-separated backend ids (default: every installed one).
+  * **backends** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Comma-separated backend ids (default: every installed local one).
   * **languages** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Comma-separated language codes passed to every backend.
   * **output** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – `table` (per-backend means, default) or `json` (one row per backend and image).
 
@@ -4584,18 +4585,18 @@ This site publishes the same documentation in forms that fit an agent’s contex
 
 # About this build
 
-This documentation was built on **2026-12-23 18:00 UTC** from commit 880ef57 on branch main, for **ocracy 0.1.33** (from pyproject.toml).
+This documentation was built on **2026-12-23 19:13 UTC** from commit fb475ff on branch main, for **ocracy 0.1.34** (from pyproject.toml).
 
 #### WARNING
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.33) is behind the latest release on PyPI (0.1.34): `pip install ocracy` gives newer code than these docs describe.
+- The documented version (0.1.34) is behind the latest release on PyPI (0.1.35): `pip install ocracy` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 880ef579fa478fbfea4870a8b8275ffcbddb9f89 |
+| Commit              | fb475ff697e7bca3f28ba56f4f5eb3adfd6d426c |
 | Branch              | main                                     |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -4606,9 +4607,9 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | addaix/ocracy                                                                 |
-| Run          | 51400778500                                                                   |
+| Run          | 51415782432                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 880ef579fa478fbfea4870a8b8275ffcbddb9f89 (in the history of the built commit) |
+| Event commit | fb475ff697e7bca3f28ba56f4f5eb3adfd6d426c (in the history of the built commit) |
 
 ## Tools
 
@@ -4633,13 +4634,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.1.34, newer than the documented version (0.1.33).
+Latest release: 0.1.35, newer than the documented version (0.1.34).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/addaix/ocracy && cd ocracy
-git checkout 880ef579fa478fbfea4870a8b8275ffcbddb9f89
+git checkout fb475ff697e7bca3f28ba56f4f5eb3adfd6d426c
 pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

@@ -34,7 +34,7 @@ Score backends on a labelled corpus (CER, WER, seconds per page).
 
 * **Parameters:**
   * **corpus** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – A folder holding `truth.json` ({image file name: reference text}), or that JSON file.
-  * **backends** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Comma-separated backend ids (default: every installed one).
+  * **backends** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Comma-separated backend ids (default: every installed local one).
   * **languages** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Comma-separated language codes passed to every backend.
   * **output** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – `table` (per-backend means, default) or `json` (one row per backend and image).
 

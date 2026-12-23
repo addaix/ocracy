@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=449df4d2"></script>
+    <script src="../../_static/documentation_options.js?v=8f14641f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.33" />
+  <meta name="docsearch:version" content="0.1.34" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -991,9 +991,11 @@ window.runMermaid = runMermaid;</script>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_split_backends</span><span class="p">(</span><span class="n">backends</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
     <span class="k">if</span> <span class="n">backends</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">ocracy</span><span class="w"> </span><span class="kn">import</span> <span class="n">registry</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">ocracy.install</span><span class="w"> </span><span class="kn">import</span> <span class="n">available_backends</span>
 
-        <span class="k">return</span> <span class="n">available_backends</span><span class="p">()</span>
+        <span class="n">remote</span> <span class="o">=</span> <span class="p">{</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">registry</span><span class="o">.</span><span class="n">list_backends</span><span class="p">()</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">registry</span><span class="o">.</span><span class="n">_is_local</span><span class="p">(</span><span class="n">b</span><span class="p">)}</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">available_backends</span><span class="p">()</span> <span class="k">if</span> <span class="n">b</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">remote</span><span class="p">]</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">backends</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">backends</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span>
     <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">backends</span><span class="p">)</span>
@@ -1016,7 +1018,8 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        corpus: ``{image: reference text}``, or a folder with a ``truth.json``</span>
 <span class="sd">            (see :func:`load_corpus`).</span>
 <span class="sd">        backends: Backend ids (list, or comma-separated string). Default: every</span>
-<span class="sd">            implemented backend that is installed right now.</span>
+<span class="sd">            implemented **local** backend that is installed right now; a remote service</span>
+<span class="sd">            is scored when it is named.</span>
 <span class="sd">        metric: A ``(reference, hypothesis) -&gt; float`` callable (column ``score``) or a</span>
 <span class="sd">            ``{column: callable}`` mapping. Default: :data:`DFLT_METRICS` (``cer``, ``wer``).</span>
 <span class="sd">        read: ``(image, *, backend, **read_kwargs) -&gt; OcrResult``; default :func:`ocracy.ocr`.</span>
@@ -1042,7 +1045,8 @@ window.runMermaid = runMermaid;</script>
     <span class="n">backend_ids</span> <span class="o">=</span> <span class="n">_split_backends</span><span class="p">(</span><span class="n">backends</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">backend_ids</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">"No backends to run: none is installed. Pass backends=[...] or see `ocracy doctor`."</span>
+            <span class="s2">"No backends to run: no local one is installed. "</span>
+            <span class="s2">"Pass backends=[...] or see `ocracy doctor`."</span>
         <span class="p">)</span>
     <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">backend</span> <span class="ow">in</span> <span class="n">backend_ids</span><span class="p">:</span>

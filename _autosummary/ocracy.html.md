@@ -404,7 +404,8 @@ Run each backend over each image of `corpus` and score what it read.
   * **corpus** – `{image: reference text}`, or a folder with a `truth.json`
     (see `load_corpus()`).
   * **backends** ([`Iterable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)] | [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Backend ids (list, or comma-separated string). Default: every
-    implemented backend that is installed right now.
+    implemented **local** backend that is installed right now; a remote service
+    is scored when it is named.
   * **metric** ([`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)], [`float`](https://docs.python.org/3/builtins/functions.html#float)] | [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)], [`float`](https://docs.python.org/3/builtins/functions.html#float)]] | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – A `(reference, hypothesis) -> float` callable (column `score`) or a
     `{column: callable}` mapping. Default: `DFLT_METRICS` (`cer`, `wer`).
   * **read** ([`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – `(image, *, backend, **read_kwargs) -> OcrResult`; default [`ocracy.ocr()`](#ocracy.ocr).
