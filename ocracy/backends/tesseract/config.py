@@ -57,12 +57,22 @@ def _to_tess_lang(languages):
     return "+".join(codes)
 
 
+def _finds_tesseract_binary() -> bool:
+    """Whether the binary that pytesseract would call (its ``tesseract_cmd``) is there."""
+    import shutil
+
+    import pytesseract
+
+    return shutil.which(pytesseract.pytesseract.tesseract_cmd) is not None
+
+
 BACKEND_CONFIG = {
     "id": "tesseract",
     "name": "tesseract",
     "display_name": "Tesseract (pytesseract)",
     "pip_install": "pytesseract Pillow",
     "import_name": "pytesseract",
+    "ready_check": _finds_tesseract_binary,
     "license": "Apache-2.0",
     "is_local": True,
     "is_remote": False,

@@ -97,27 +97,42 @@ def _load_adapter(backend_id: str):
 
 
 def _is_available(backend_id: str) -> bool:
-    """Cheap probe: can this backend's primary dependency be imported?
+    """Cheap probe: can this backend's primary dependency be imported, and is what it
+    needs besides (the config's ``ready_check``, e.g. for a system binary) there?
 
-    Uses ``import_name`` from the config without instantiating the adapter, so it
-    is safe to call for every backend during default selection.
+    Uses the config without instantiating the adapter, so it is safe to call for every
+    backend during default selection.
     """
     _discover_backends()
     entry = _registry.get(backend_id)
     if entry is None:
         return False
-    import_name = entry["config"].get("import_name")
+    return _is_importable(entry["config"]) and _passes_ready_check(entry["config"])
+
+
+def _is_importable(config: dict) -> bool:
+    import_name = config.get("import_name")
     if not import_name:
         # No declared import probe: assume available and let usage surface errors.
         return True
     # ``import_alternatives``: other packages that also provide the engine (an older install).
-    for name in (import_name, *entry["config"].get("import_alternatives", ())):
+    for name in (import_name, *config.get("import_alternatives", ())):
         try:
             importlib.import_module(name)
             return True
         except Exception:
             continue
     return False
+
+
+def _passes_ready_check(config: dict) -> bool:
+    ready_check = config.get("ready_check")
+    if ready_check is None:
+        return True
+    try:
+        return bool(ready_check())
+    except Exception:
+        return False
 
 
 # ---------------------------------------------------------------------------
@@ -188,7 +203,8 @@ def get_default_backend(
     """Pick a sensible default backend id for a capability.
 
     Strategy (OCR-tuned): prefer a backend explicitly flagged ``default_for`` the
-    capability *and* whose dependency is importable; then any importable backend
+    capability *and* available (or installed but lacking something else, such as a
+    binary: its error says what); then any available backend
     for the capability; then — if ``require_available`` is False or nothing is
     installed — the first registered candidate (using it will raise a helpful
     install error).
@@ -208,10 +224,18 @@ def get_default_backend(
     ]
 
     if require_available:
-        for pool in (flagged, candidates):
-            for bid in pool:
-                if _is_available(bid):
-                    return bid
+        for bid in flagged:
+            if _is_available(bid):
+                return bid
+        for bid in flagged:
+            config = _registry[bid]["config"]
+            if _is_importable(config) and not _passes_ready_check(config):
+                # Installed, but something else is missing: its own error says what.
+                # Another backend here could be a remote, paid one, chosen unasked.
+                return bid
+        for bid in candidates:
+            if _is_available(bid):
+                return bid
     # Fall back to a declared default, else the first candidate.
     return flagged[0] if flagged else candidates[0]
 
