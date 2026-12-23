@@ -70,3 +70,22 @@ def test_a_capability_with_no_local_engine_asks_for_a_name(monkeypatch, says):
     monkeypatch.setitem(registry._registry, "far", {"config": config, "adapter": None})
     with pytest.raises(ValueError, match="name a backend.*: far"):
         registry.get_default_backend("fly", require_available=False)
+
+
+def test_a_capability_that_nothing_has_is_said_so():
+    with pytest.raises(ValueError, match="No backend has the capability 'tabels'"):
+        registry.get_default_backend("tabels")
+
+
+def test_an_installed_engine_keeps_its_own_import_error(monkeypatch):
+    error = ImportError("inner")
+
+    def read(image, **kwargs):
+        raise error
+
+    entry = {"config": {"import_name": "json"}, "adapter": SimpleNamespace(read=read)}
+    monkeypatch.setitem(registry._registry, "near", entry)
+    monkeypatch.setattr(ocracy.services, "_handles", {})
+    with pytest.raises(ImportError) as raised:
+        ocracy.services["near"].read(b"an image")
+    assert raised.value is error

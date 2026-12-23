@@ -221,7 +221,9 @@ def get_default_backend(
     _discover_backends()
     candidates = [bid for bid in list_backends(capability) if _is_local(bid)]
     if not candidates:
-        remote = ", ".join(list_backends(capability)) or "none"
+        remote = ", ".join(list_backends(capability))
+        if not remote:
+            raise ValueError(f"No backend has the capability {capability!r}.")
         raise ValueError(
             f"No local backend is implemented for capability {capability!r}: "
             f"name a backend (backend=...). Remote ones that have it: {remote}."
@@ -241,7 +243,7 @@ def get_default_backend(
             config = _registry[bid]["config"]
             if _is_importable(config) and not _passes_ready_check(config):
                 # Installed, but something else is missing: its own error says what,
-                # which is more use than a silent switch to an engine nobody set up.
+                # which is more use than a silent switch to another engine.
                 return bid
         for bid in candidates:
             if _is_available(bid):
