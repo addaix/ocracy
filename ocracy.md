@@ -1,4 +1,4 @@
-> built 2026-12-22 14:36 UTC from 39946c5 (main) · ocracy 0.1.30. Details: build_info.json
+> built 2026-12-23 15:54 UTC from 6e34441 (main) · ocracy 0.1.31. Details: build_info.json
 
 # index.html.md
 
@@ -204,7 +204,7 @@ ocracy.catalog.compare(["tesseract", "google-vision", "mathpix"])
 
 `implemented` is computed live from the code, so the ledger never lies about what
 actually runs. See `ocracy/data/SCHEMA.md` for every field. The full cited research
-report behind the ledger is in [`misc/docs/ocr_landscape_research.md`](misc/docs/ocr_landscape_research.md).
+report behind the ledger is in [`misc/docs/ocr_landscape_research.md`]().
 
 ## Getting API keys (remote backends)
 
@@ -792,7 +792,8 @@ A backend’s `BACKEND_CONFIG` without loading its adapter.
 Pick a sensible default backend id for a capability.
 
 Strategy (OCR-tuned): prefer a backend explicitly flagged `default_for` the
-capability *and* whose dependency is importable; then any importable backend
+capability *and* available (or installed but lacking something else, such as a
+binary: its error says what); then any available backend
 for the capability; then — if `require_available` is False or nothing is
 installed — the first registered candidate (using it will raise a helpful
 install error).
@@ -821,7 +822,8 @@ yourself from `result['requirements'].system` / `.gpu`.
 Ready to run here & now.
 
 Requires the engine/client to be importable (local *and* remote), and — for a
-remote backend — its (primary) credential env var to resolve. So a remote
+remote backend — its (primary) credential env var to resolve, and what goes with
+it (an endpoint, an app id) to be in the environment. So a remote
 whose key is set but whose client library isn’t installed is *not* set up
 (it couldn’t actually run). Returns False for ledger-only backends.
 
@@ -3946,7 +3948,8 @@ A backend’s `BACKEND_CONFIG` without loading its adapter.
 Pick a sensible default backend id for a capability.
 
 Strategy (OCR-tuned): prefer a backend explicitly flagged `default_for` the
-capability *and* whose dependency is importable; then any importable backend
+capability *and* available (or installed but lacking something else, such as a
+binary: its error says what); then any available backend
 for the capability; then — if `require_available` is False or nothing is
 installed — the first registered candidate (using it will raise a helpful
 install error).
@@ -4177,7 +4180,8 @@ Per-backend status: every ledger field plus `implemented`/`set_up`/`tested`.
 Ready to run here & now.
 
 Requires the engine/client to be importable (local *and* remote), and — for a
-remote backend — its (primary) credential env var to resolve. So a remote
+remote backend — its (primary) credential env var to resolve, and what goes with
+it (an endpoint, an app id) to be in the environment. So a remote
 whose key is set but whose client library isn’t installed is *not* set up
 (it couldn’t actually run). Returns False for ledger-only backends.
 
@@ -4573,7 +4577,7 @@ This site publishes the same documentation in forms that fit an agent’s contex
 
 # About this build
 
-This documentation was built on **2026-12-22 14:36 UTC** from commit 39946c5 on branch main, for **ocracy 0.1.30** (from pyproject.toml).
+This documentation was built on **2026-12-23 15:54 UTC** from commit 6e34441 on branch main, for **ocracy 0.1.31** (from pyproject.toml).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -4582,7 +4586,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 39946c5faa797a4258e88214f3f3924d4522b1c0 |
+| Commit              | 6e34441b2a5c9e4a17f99c43d363ee2d84b01eb5 |
 | Branch              | main                                     |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -4593,15 +4597,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | addaix/ocracy                                                                 |
-| Run          | 51083936515                                                                   |
+| Run          | 51374261650                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 39946c5faa797a4258e88214f3f3924d4522b1c0 (in the history of the built commit) |
+| Event commit | 6e34441b2a5c9e4a17f99c43d363ee2d84b01eb5 (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.26  |
+| epythet  | 0.2.28  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -4620,14 +4624,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.1.30, the same as the documented version.
+Latest release: 0.1.31, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/addaix/ocracy && cd ocracy
-git checkout 39946c5faa797a4258e88214f3f3924d4522b1c0
-pip install "epythet==0.2.26"
+git checkout 6e34441b2a5c9e4a17f99c43d363ee2d84b01eb5
+pip install "epythet==0.2.28"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

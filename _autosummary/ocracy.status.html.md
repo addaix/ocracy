@@ -66,7 +66,8 @@ Per-backend status: every ledger field plus `implemented`/`set_up`/`tested`.
 Ready to run here & now.
 
 Requires the engine/client to be importable (local *and* remote), and — for a
-remote backend — its (primary) credential env var to resolve. So a remote
+remote backend — its (primary) credential env var to resolve, and what goes with
+it (an endpoint, an app id) to be in the environment. So a remote
 whose key is set but whose client library isn’t installed is *not* set up
 (it couldn’t actually run). Returns False for ledger-only backends.
 

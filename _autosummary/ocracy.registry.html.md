@@ -64,7 +64,8 @@ A backend’s `BACKEND_CONFIG` without loading its adapter.
 Pick a sensible default backend id for a capability.
 
 Strategy (OCR-tuned): prefer a backend explicitly flagged `default_for` the
-capability *and* whose dependency is importable; then any importable backend
+capability *and* available (or installed but lacking something else, such as a
+binary: its error says what); then any available backend
 for the capability; then — if `require_available` is False or nothing is
 installed — the first registered candidate (using it will raise a helpful
 install error).

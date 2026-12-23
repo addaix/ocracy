@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-22T14:36:49Z",
+  "built_at": "2026-12-23T15:54:26Z",
   "package": {
     "name": "ocracy",
-    "version": "0.1.30",
+    "version": "0.1.31",
     "display_name": "ocracy",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "39946c5faa797a4258e88214f3f3924d4522b1c0",
-    "short_commit": "39946c5",
+    "commit": "6e34441b2a5c9e4a17f99c43d363ee2d84b01eb5",
+    "short_commit": "6e34441",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/addaix/ocracy",
-    "commit_url": "https://github.com/addaix/ocracy/commit/39946c5faa797a4258e88214f3f3924d4522b1c0",
+    "commit_url": "https://github.com/addaix/ocracy/commit/6e34441b2a5c9e4a17f99c43d363ee2d84b01eb5",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "addaix/ocracy",
-    "sha": "39946c5faa797a4258e88214f3f3924d4522b1c0",
+    "sha": "6e34441b2a5c9e4a17f99c43d363ee2d84b01eb5",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "51083936515",
-    "run_url": "https://github.com/addaix/ocracy/actions/runs/51083936515",
+    "run_id": "51374261650",
+    "run_url": "https://github.com/addaix/ocracy/actions/runs/51374261650",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.26",
+    "epythet": "0.2.28",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,11 +60,11 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.30",
+    "latest": "0.1.31",
     "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/addaix/ocracy && cd ocracy\ngit checkout 39946c5faa797a4258e88214f3f3924d4522b1c0\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/addaix/ocracy && cd ocracy\ngit checkout 6e34441b2a5c9e4a17f99c43d363ee2d84b01eb5\npip install \"epythet==0.2.28\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,

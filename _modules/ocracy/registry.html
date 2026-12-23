@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=73657eb8"></script>
+    <script src="../../_static/documentation_options.js?v=d71dfaa1"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.30" />
+  <meta name="docsearch:version" content="0.1.31" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -814,27 +814,42 @@ window.runMermaid = runMermaid;</script>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_is_available</span><span class="p">(</span><span class="n">backend_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Cheap probe: can this backend's primary dependency be imported?</span>
+<span class="w">    </span><span class="sd">"""Cheap probe: can this backend's primary dependency be imported, and is what it</span>
+<span class="sd">    needs besides (the config's ``ready_check``, e.g. for a system binary) there?</span>
 
-<span class="sd">    Uses ``import_name`` from the config without instantiating the adapter, so it</span>
-<span class="sd">    is safe to call for every backend during default selection.</span>
+<span class="sd">    Uses the config without instantiating the adapter, so it is safe to call for every</span>
+<span class="sd">    backend during default selection.</span>
 <span class="sd">    """</span>
     <span class="n">_discover_backends</span><span class="p">()</span>
     <span class="n">entry</span> <span class="o">=</span> <span class="n">_registry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">backend_id</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">entry</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">False</span>
-    <span class="n">import_name</span> <span class="o">=</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"config"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"import_name"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_is_importable</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"config"</span><span class="p">])</span> <span class="ow">and</span> <span class="n">_passes_ready_check</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"config"</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_importable</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="n">import_name</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"import_name"</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">import_name</span><span class="p">:</span>
         <span class="c1"># No declared import probe: assume available and let usage surface errors.</span>
         <span class="k">return</span> <span class="kc">True</span>
     <span class="c1"># ``import_alternatives``: other packages that also provide the engine (an older install).</span>
-    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="n">import_name</span><span class="p">,</span> <span class="o">*</span><span class="n">entry</span><span class="p">[</span><span class="s2">"config"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"import_alternatives"</span><span class="p">,</span> <span class="p">())):</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="n">import_name</span><span class="p">,</span> <span class="o">*</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"import_alternatives"</span><span class="p">,</span> <span class="p">())):</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">True</span>
         <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="k">continue</span>
     <span class="k">return</span> <span class="kc">False</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_passes_ready_check</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="n">ready_check</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ready_check"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ready_check</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">ready_check</span><span class="p">())</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
 
 
 <span class="c1"># ---------------------------------------------------------------------------</span>
@@ -919,7 +934,8 @@ window.runMermaid = runMermaid;</script>
 <span class="w">    </span><span class="sd">"""Pick a sensible default backend id for a capability.</span>
 
 <span class="sd">    Strategy (OCR-tuned): prefer a backend explicitly flagged ``default_for`` the</span>
-<span class="sd">    capability *and* whose dependency is importable; then any importable backend</span>
+<span class="sd">    capability *and* available (or installed but lacking something else, such as a</span>
+<span class="sd">    binary: its error says what); then any available backend</span>
 <span class="sd">    for the capability; then — if ``require_available`` is False or nothing is</span>
 <span class="sd">    installed — the first registered candidate (using it will raise a helpful</span>
 <span class="sd">    install error).</span>
@@ -939,10 +955,18 @@ window.runMermaid = runMermaid;</script>
     <span class="p">]</span>
 
     <span class="k">if</span> <span class="n">require_available</span><span class="p">:</span>
-        <span class="k">for</span> <span class="n">pool</span> <span class="ow">in</span> <span class="p">(</span><span class="n">flagged</span><span class="p">,</span> <span class="n">candidates</span><span class="p">):</span>
-            <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="n">pool</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">_is_available</span><span class="p">(</span><span class="n">bid</span><span class="p">):</span>
-                    <span class="k">return</span> <span class="n">bid</span>
+        <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="n">flagged</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">_is_available</span><span class="p">(</span><span class="n">bid</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">bid</span>
+        <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="n">flagged</span><span class="p">:</span>
+            <span class="n">config</span> <span class="o">=</span> <span class="n">_registry</span><span class="p">[</span><span class="n">bid</span><span class="p">][</span><span class="s2">"config"</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">_is_importable</span><span class="p">(</span><span class="n">config</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_passes_ready_check</span><span class="p">(</span><span class="n">config</span><span class="p">):</span>
+                <span class="c1"># Installed, but something else is missing: its own error says what.</span>
+                <span class="c1"># Another backend here could be a remote, paid one, chosen unasked.</span>
+                <span class="k">return</span> <span class="n">bid</span>
+        <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">_is_available</span><span class="p">(</span><span class="n">bid</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">bid</span>
     <span class="c1"># Fall back to a declared default, else the first candidate.</span>
     <span class="k">return</span> <span class="n">flagged</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">flagged</span> <span class="k">else</span> <span class="n">candidates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
 

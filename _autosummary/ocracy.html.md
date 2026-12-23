@@ -466,7 +466,8 @@ A backend’s `BACKEND_CONFIG` without loading its adapter.
 Pick a sensible default backend id for a capability.
 
 Strategy (OCR-tuned): prefer a backend explicitly flagged `default_for` the
-capability *and* whose dependency is importable; then any importable backend
+capability *and* available (or installed but lacking something else, such as a
+binary: its error says what); then any available backend
 for the capability; then — if `require_available` is False or nothing is
 installed — the first registered candidate (using it will raise a helpful
 install error).
@@ -495,7 +496,8 @@ yourself from `result['requirements'].system` / `.gpu`.
 Ready to run here & now.
 
 Requires the engine/client to be importable (local *and* remote), and — for a
-remote backend — its (primary) credential env var to resolve. So a remote
+remote backend — its (primary) credential env var to resolve, and what goes with
+it (an endpoint, an app id) to be in the environment. So a remote
 whose key is set but whose client library isn’t installed is *not* set up
 (it couldn’t actually run). Returns False for ledger-only backends.
 

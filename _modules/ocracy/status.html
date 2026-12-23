@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=73657eb8"></script>
+    <script src="../../_static/documentation_options.js?v=d71dfaa1"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.30" />
+  <meta name="docsearch:version" content="0.1.31" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -742,6 +742,7 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
@@ -774,7 +775,8 @@ window.runMermaid = runMermaid;</script>
 <span class="w">    </span><span class="sd">"""Ready to run here &amp; now.</span>
 
 <span class="sd">    Requires the engine/client to be importable (local *and* remote), and — for a</span>
-<span class="sd">    remote backend — its (primary) credential env var to resolve. So a remote</span>
+<span class="sd">    remote backend — its (primary) credential env var to resolve, and what goes with</span>
+<span class="sd">    it (an endpoint, an app id) to be in the environment. So a remote</span>
 <span class="sd">    whose key is set but whose client library isn't installed is *not* set up</span>
 <span class="sd">    (it couldn't actually run). Returns False for ledger-only backends.</span>
 <span class="sd">    """</span>
@@ -788,18 +790,20 @@ window.runMermaid = runMermaid;</script>
     <span class="n">cfg</span> <span class="o">=</span> <span class="n">registry</span><span class="o">.</span><span class="n">get_config</span><span class="p">(</span><span class="n">backend_id</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"is_remote"</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"is_local"</span><span class="p">):</span>
         <span class="c1"># Remote also needs its credential present.</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">ocracy.credentials</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_credential</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">ocracy.credentials</span><span class="w"> </span><span class="kn">import</span> <span class="n">PROVIDER_ALSO_REQUIRES</span><span class="p">,</span> <span class="n">resolve_credential</span>
 
+        <span class="n">provider</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"credential_provider"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">backend_id</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span>
+            <span class="n">has_key</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span>
                 <span class="n">resolve_credential</span><span class="p">(</span>
-                    <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"credential_provider"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">backend_id</span><span class="p">,</span>
-                    <span class="n">env_var</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"api_env_var"</span><span class="p">)</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>
-                    <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                    <span class="n">provider</span><span class="p">,</span> <span class="n">env_var</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"api_env_var"</span><span class="p">)</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">False</span>
                 <span class="p">)</span>
             <span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="n">has_key</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">PROVIDER_ALSO_REQUIRES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">provider</span><span class="p">,</span> <span class="p">())</span>
+        <span class="p">)</span>
     <span class="k">return</span> <span class="kc">True</span></div>
 
 
