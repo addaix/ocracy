@@ -1,4 +1,4 @@
-> built 2026-12-23 16:01 UTC from 0abade9 (main) · ocracy 0.1.32. Details: build_info.json
+> built 2026-12-23 18:00 UTC from 880ef57 (main) · ocracy 0.1.33. Details: build_info.json
 
 # index.html.md
 
@@ -140,7 +140,7 @@ PaddleOCR → RapidOCR). The `ocracy-install-backend` skill drives all of this.
 From simplest to most powerful — reach for the next tier only when you need it:
 
 ```python
-ocracy.ocr(img)  # 1. facade, default (installed) backend
+ocracy.ocr(img)  # 1. facade, default (installed, local) backend
 ocracy.ocr(img, backend="easyocr", languages=["en", "fr"])
 ocracy.services.tesseract.read(img, psm=6)  # 2. pick a backend explicitly
 ocracy.services.tesseract.adapter  # 3. the raw engine adapter, full control
@@ -337,7 +337,7 @@ pricing, language coverage, and quirks. ocracy gives you:
    back no matter which backend ran:
    ```default
    import ocracy
-   result = ocracy.ocr("scan.png")          # default (first installed) backend
+   result = ocracy.ocr("scan.png")          # default (first installed local) backend
    print(result)                            # -> the recognized text
    result = ocracy.ocr("scan.png", backend="easyocr", languages=["en", "fr"])
    ```
@@ -791,11 +791,14 @@ A backend’s `BACKEND_CONFIG` without loading its adapter.
 
 Pick a sensible default backend id for a capability.
 
+Only **local** engines (`is_local` and not `is_remote` in their config) are
+considered; a remote service is used when it is named (`backend=...`).
+
 Strategy (OCR-tuned): prefer a backend explicitly flagged `default_for` the
 capability *and* available (or installed but lacking something else, such as a
 binary: its error says what); then any available backend
 for the capability; then — if `require_available` is False or nothing is
-installed — the first registered candidate (using it will raise a helpful
+installed — the first registered local candidate (using it will raise a helpful
 install error).
 
 * **Return type:**
@@ -875,7 +878,8 @@ Read text from an image with any backend, returning a normalized result.
 * **Parameters:**
   * **image** ([`Union`](https://docs.python.org/3/library/typing.html#typing.Union)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path), [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes), PILImage, NDArray]) – A path, `http(s)` URL, `bytes`, PIL image, or numpy array.
   * **backend** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Backend id (see [`list_backends()`](_autosummary/ocracy.html.md#ocracy.list_backends)). Defaults to the first
-    *installed* implemented backend (see [`get_default_backend()`](_autosummary/ocracy.html.md#ocracy.get_default_backend)).
+    *installed* local backend (see [`get_default_backend()`](_autosummary/ocracy.html.md#ocracy.get_default_backend)); a remote
+    service must be named.
   * **rotations** – Optional CCW angles (multiples of 90, e.g. `(0, 90, 270)`)
     to read at; works for any backend. Boxes come back in the original
     image’s pixels and duplicates across rotations are merged by box
@@ -3947,11 +3951,14 @@ A backend’s `BACKEND_CONFIG` without loading its adapter.
 
 Pick a sensible default backend id for a capability.
 
+Only **local** engines (`is_local` and not `is_remote` in their config) are
+considered; a remote service is used when it is named (`backend=...`).
+
 Strategy (OCR-tuned): prefer a backend explicitly flagged `default_for` the
 capability *and* available (or installed but lacking something else, such as a
 binary: its error says what); then any available backend
 for the capability; then — if `require_available` is False or nothing is
-installed — the first registered candidate (using it will raise a helpful
+installed — the first registered local candidate (using it will raise a helpful
 install error).
 
 * **Return type:**
@@ -4304,7 +4311,7 @@ OCR an image and print the result.
 
 * **Parameters:**
   * **image** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Path or http(s) URL to the image.
-  * **backend** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Backend id (default: first installed). See `ocracy backends`.
+  * **backend** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Backend id (default: first installed local one). See `ocracy backends`.
   * **languages** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Comma-separated language codes, e.g. `en,fr`.
   * **output** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – `text` (default), `json` (text + blocks), or `markdown`.
 
@@ -4577,18 +4584,18 @@ This site publishes the same documentation in forms that fit an agent’s contex
 
 # About this build
 
-This documentation was built on **2026-12-23 16:01 UTC** from commit 0abade9 on branch main, for **ocracy 0.1.32** (from pyproject.toml).
+This documentation was built on **2026-12-23 18:00 UTC** from commit 880ef57 on branch main, for **ocracy 0.1.33** (from pyproject.toml).
 
 #### WARNING
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.32) is behind the latest release on PyPI (0.1.33): `pip install ocracy` gives newer code than these docs describe.
+- The documented version (0.1.33) is behind the latest release on PyPI (0.1.34): `pip install ocracy` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 0abade98b082620e45755b05e5fbdb99b6c7830d |
+| Commit              | 880ef579fa478fbfea4870a8b8275ffcbddb9f89 |
 | Branch              | main                                     |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -4599,15 +4606,15 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | addaix/ocracy                                                                 |
-| Run          | 51375765673                                                                   |
+| Run          | 51400778500                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 0abade98b082620e45755b05e5fbdb99b6c7830d (in the history of the built commit) |
+| Event commit | 880ef579fa478fbfea4870a8b8275ffcbddb9f89 (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.28  |
+| epythet  | 0.2.32  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -4626,14 +4633,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.1.33, newer than the documented version (0.1.32).
+Latest release: 0.1.34, newer than the documented version (0.1.33).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/addaix/ocracy && cd ocracy
-git checkout 0abade98b082620e45755b05e5fbdb99b6c7830d
-pip install "epythet==0.2.28"
+git checkout 880ef579fa478fbfea4870a8b8275ffcbddb9f89
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

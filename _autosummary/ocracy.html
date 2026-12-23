@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=e0e570cb"></script>
+    <script src="../_static/documentation_options.js?v=449df4d2"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.32" />
+  <meta name="docsearch:version" content="0.1.33" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -430,7 +430,7 @@ pricing, language coverage, and quirks. ocracy gives you:</p>
 <li><p><strong>A uniform facade.</strong> Call <a class="reference internal" href="#ocracy.ocr" title="ocracy.ocr"><code class="xref py py-func docutils literal notranslate"><span class="pre">ocr()</span></code></a> and get the same <a class="reference internal" href="ocracy.base.html#ocracy.base.OcrResult" title="ocracy.base.OcrResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">OcrResult</span></code></a>
 back no matter which backend ran:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ocracy</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">ocracy</span><span class="o">.</span><span class="n">ocr</span><span class="p">(</span><span class="s2">"scan.png"</span><span class="p">)</span>          <span class="c1"># default (first installed) backend</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ocracy</span><span class="o">.</span><span class="n">ocr</span><span class="p">(</span><span class="s2">"scan.png"</span><span class="p">)</span>          <span class="c1"># default (first installed local) backend</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>                            <span class="c1"># -&gt; the recognized text</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">ocracy</span><span class="o">.</span><span class="n">ocr</span><span class="p">(</span><span class="s2">"scan.png"</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"easyocr"</span><span class="p">,</span> <span class="n">languages</span><span class="o">=</span><span class="p">[</span><span class="s2">"en"</span><span class="p">,</span> <span class="s2">"fr"</span><span class="p">])</span>
 </pre></div>
@@ -1085,11 +1085,13 @@ A failed read has <code class="docutils literal notranslate"><span class="pre">N
 <dt class="sig sig-object py" id="ocracy.get_default_backend">
 <span class="sig-prename descclassname"><span class="pre">ocracy.</span></span><span class="sig-name descname"><span class="pre">get_default_backend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">capability</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'read'</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">require_available</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/ocracy/registry.html#get_default_backend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ocracy.get_default_backend" title="Link to this definition">#</a></dt>
 <dd><p>Pick a sensible default backend id for a capability.</p>
+<p>Only <strong>local</strong> engines (<code class="docutils literal notranslate"><span class="pre">is_local</span></code> and not <code class="docutils literal notranslate"><span class="pre">is_remote</span></code> in their config) are
+considered; a remote service is used when it is named (<code class="docutils literal notranslate"><span class="pre">backend=...</span></code>).</p>
 <p>Strategy (OCR-tuned): prefer a backend explicitly flagged <code class="docutils literal notranslate"><span class="pre">default_for</span></code> the
 capability <em>and</em> available (or installed but lacking something else, such as a
 binary: its error says what); then any available backend
 for the capability; then — if <code class="docutils literal notranslate"><span class="pre">require_available</span></code> is False or nothing is
-installed — the first registered candidate (using it will raise a helpful
+installed — the first registered local candidate (using it will raise a helpful
 install error).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
@@ -1192,7 +1194,8 @@ percent-scale engines).</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>image</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bytes</span></code></a>, PILImage, NDArray]</span>) – A path, <code class="docutils literal notranslate"><span class="pre">http(s)</span></code> URL, <code class="docutils literal notranslate"><span class="pre">bytes</span></code>, PIL image, or numpy array.</p></li>
 <li><p><strong>backend</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – Backend id (see <a class="reference internal" href="#ocracy.list_backends" title="ocracy.list_backends"><code class="xref py py-func docutils literal notranslate"><span class="pre">list_backends()</span></code></a>). Defaults to the first
-<em>installed</em> implemented backend (see <a class="reference internal" href="#ocracy.get_default_backend" title="ocracy.get_default_backend"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_default_backend()</span></code></a>).</p></li>
+<em>installed</em> local backend (see <a class="reference internal" href="#ocracy.get_default_backend" title="ocracy.get_default_backend"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_default_backend()</span></code></a>); a remote
+service must be named.</p></li>
 <li><p><strong>rotations</strong> – Optional CCW angles (multiples of 90, e.g. <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">90,</span> <span class="pre">270)</span></code>)
 to read at; works for any backend. Boxes come back in the original
 image’s pixels and duplicates across rotations are merged by box

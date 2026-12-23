@@ -73,7 +73,7 @@
 - [ocracy.translation](_autosummary/ocracy.translation.html.md): Parameter translation between ocracy’s normalized kwargs and native engines.
 - [ocracy.util](_autosummary/ocracy.util.html.md): Image-input normalization and small shared helpers.
 - [For AI agents](ai-agents.html.md): ocracy ships artifacts for coding agents alongside its code. This page lists
-- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 16:01 UTC from commit 0abade9 on branch main, for ocracy ...
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 18:00 UTC from commit 880ef57 on branch main, for ocracy ...
 
 ## Optional
 

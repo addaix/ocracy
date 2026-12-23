@@ -63,11 +63,14 @@ A backend’s `BACKEND_CONFIG` without loading its adapter.
 
 Pick a sensible default backend id for a capability.
 
+Only **local** engines (`is_local` and not `is_remote` in their config) are
+considered; a remote service is used when it is named (`backend=...`).
+
 Strategy (OCR-tuned): prefer a backend explicitly flagged `default_for` the
 capability *and* available (or installed but lacking something else, such as a
 binary: its error says what); then any available backend
 for the capability; then — if `require_available` is False or nothing is
-installed — the first registered candidate (using it will raise a helpful
+installed — the first registered local candidate (using it will raise a helpful
 install error).
 
 * **Return type:**

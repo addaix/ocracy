@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=e0e570cb"></script>
+    <script src="../../_static/documentation_options.js?v=449df4d2"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.32" />
+  <meta name="docsearch:version" content="0.1.33" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -802,15 +802,21 @@ window.runMermaid = runMermaid;</script>
         <span class="n">adapter_cls</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">adapter_mod</span><span class="p">,</span> <span class="s2">"Adapter"</span><span class="p">)</span>
         <span class="n">entry</span><span class="p">[</span><span class="s2">"adapter"</span><span class="p">]</span> <span class="o">=</span> <span class="n">adapter_cls</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">pip_install</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pip_install"</span><span class="p">,</span> <span class="n">backend_id</span><span class="p">)</span>
-        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"Backend </span><span class="si">{</span><span class="n">backend_id</span><span class="si">!r}</span><span class="s2"> requires: pip install </span><span class="si">{</span><span class="n">pip_install</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
-            <span class="sa">f</span><span class="s2">"Full install guidance (the ocracy extra, system deps, GPU, weights): "</span>
-            <span class="sa">f</span><span class="s2">"ocracy.requirements(</span><span class="si">{</span><span class="n">backend_id</span><span class="si">!r}</span><span class="s2">).instructions()  "</span>
-            <span class="sa">f</span><span class="s2">"or: ocracy install </span><span class="si">{</span><span class="n">backend_id</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
-            <span class="sa">f</span><span class="s2">"Original error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
-        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+        <span class="k">raise</span> <span class="n">_missing_dependency</span><span class="p">(</span><span class="n">backend_id</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
     <span class="k">return</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"adapter"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_missing_dependency</span><span class="p">(</span><span class="n">backend_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">error</span><span class="p">:</span> <span class="ne">ImportError</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="ne">ImportError</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The error that says how to install what ``backend_id`` needs."""</span>
+    <span class="n">pip_install</span> <span class="o">=</span> <span class="n">_registry</span><span class="p">[</span><span class="n">backend_id</span><span class="p">][</span><span class="s2">"config"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pip_install"</span><span class="p">,</span> <span class="n">backend_id</span><span class="p">)</span>
+    <span class="k">return</span> <span class="ne">ImportError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Backend </span><span class="si">{</span><span class="n">backend_id</span><span class="si">!r}</span><span class="s2"> requires: pip install </span><span class="si">{</span><span class="n">pip_install</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"Full install guidance (the ocracy extra, system deps, GPU, weights): "</span>
+        <span class="sa">f</span><span class="s2">"ocracy.requirements(</span><span class="si">{</span><span class="n">backend_id</span><span class="si">!r}</span><span class="s2">).instructions()  "</span>
+        <span class="sa">f</span><span class="s2">"or: ocracy install </span><span class="si">{</span><span class="n">backend_id</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"To use another backend, name it: backend=...</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"Original error: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_is_available</span><span class="p">(</span><span class="n">backend_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
@@ -933,19 +939,25 @@ window.runMermaid = runMermaid;</script>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Pick a sensible default backend id for a capability.</span>
 
+<span class="sd">    Only **local** engines (``is_local`` and not ``is_remote`` in their config) are</span>
+<span class="sd">    considered; a remote service is used when it is named (``backend=...``).</span>
+
 <span class="sd">    Strategy (OCR-tuned): prefer a backend explicitly flagged ``default_for`` the</span>
 <span class="sd">    capability *and* available (or installed but lacking something else, such as a</span>
 <span class="sd">    binary: its error says what); then any available backend</span>
 <span class="sd">    for the capability; then — if ``require_available`` is False or nothing is</span>
-<span class="sd">    installed — the first registered candidate (using it will raise a helpful</span>
+<span class="sd">    installed — the first registered local candidate (using it will raise a helpful</span>
 <span class="sd">    install error).</span>
 <span class="sd">    """</span>
     <span class="n">_discover_backends</span><span class="p">()</span>
-    <span class="n">candidates</span> <span class="o">=</span> <span class="n">list_backends</span><span class="p">(</span><span class="n">capability</span><span class="p">)</span>
+    <span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span><span class="n">bid</span> <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="n">list_backends</span><span class="p">(</span><span class="n">capability</span><span class="p">)</span> <span class="k">if</span> <span class="n">_is_local</span><span class="p">(</span><span class="n">bid</span><span class="p">)]</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">candidates</span><span class="p">:</span>
+        <span class="n">remote</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">list_backends</span><span class="p">(</span><span class="n">capability</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">remote</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No backend has the capability </span><span class="si">{</span><span class="n">capability</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"No backends implemented for capability </span><span class="si">{</span><span class="n">capability</span><span class="si">!r}</span><span class="s2">. "</span>
-            <span class="sa">f</span><span class="s2">"Install/implement one, e.g. pip install 'ocracy[tesseract]'."</span>
+            <span class="sa">f</span><span class="s2">"No local backend is implemented for capability </span><span class="si">{</span><span class="n">capability</span><span class="si">!r}</span><span class="s2">: "</span>
+            <span class="sa">f</span><span class="s2">"name a backend (backend=...). Remote ones that have it: </span><span class="si">{</span><span class="n">remote</span><span class="si">}</span><span class="s2">."</span>
         <span class="p">)</span>
 
     <span class="n">flagged</span> <span class="o">=</span> <span class="p">[</span>
@@ -961,8 +973,8 @@ window.runMermaid = runMermaid;</script>
         <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="n">flagged</span><span class="p">:</span>
             <span class="n">config</span> <span class="o">=</span> <span class="n">_registry</span><span class="p">[</span><span class="n">bid</span><span class="p">][</span><span class="s2">"config"</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">_is_importable</span><span class="p">(</span><span class="n">config</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_passes_ready_check</span><span class="p">(</span><span class="n">config</span><span class="p">):</span>
-                <span class="c1"># Installed, but something else is missing: its own error says what.</span>
-                <span class="c1"># Another backend here could be a remote, paid one, chosen unasked.</span>
+                <span class="c1"># Installed, but something else is missing: its own error says what,</span>
+                <span class="c1"># which is more use than a silent switch to another engine.</span>
                 <span class="k">return</span> <span class="n">bid</span>
         <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">_is_available</span><span class="p">(</span><span class="n">bid</span><span class="p">):</span>
@@ -970,6 +982,12 @@ window.runMermaid = runMermaid;</script>
     <span class="c1"># Fall back to a declared default, else the first candidate.</span>
     <span class="k">return</span> <span class="n">flagged</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">flagged</span> <span class="k">else</span> <span class="n">candidates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_local</span><span class="p">(</span><span class="n">backend_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether a backend runs on this machine; one that does not say so counts as not."""</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">_registry</span><span class="p">[</span><span class="n">backend_id</span><span class="p">][</span><span class="s2">"config"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"is_local"</span><span class="p">))</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"is_remote"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="clear_registry">

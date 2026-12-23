@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=e0e570cb"></script>
+    <script src="../_static/documentation_options.js?v=449df4d2"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.32" />
+  <meta name="docsearch:version" content="0.1.33" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -723,7 +723,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">   back no matter which backend ran::</span>
 
 <span class="sd">       import ocracy</span>
-<span class="sd">       result = ocracy.ocr("scan.png")          # default (first installed) backend</span>
+<span class="sd">       result = ocracy.ocr("scan.png")          # default (first installed local) backend</span>
 <span class="sd">       print(result)                            # -&gt; the recognized text</span>
 <span class="sd">       result = ocracy.ocr("scan.png", backend="easyocr", languages=["en", "fr"])</span>
 
@@ -972,7 +972,8 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    Args:</span>
 <span class="sd">        image: A path, ``http(s)`` URL, ``bytes``, PIL image, or numpy array.</span>
 <span class="sd">        backend: Backend id (see :func:`list_backends`). Defaults to the first</span>
-<span class="sd">            *installed* implemented backend (see :func:`get_default_backend`).</span>
+<span class="sd">            *installed* local backend (see :func:`get_default_backend`); a remote</span>
+<span class="sd">            service must be named.</span>
 <span class="sd">        rotations: Optional CCW angles (multiples of 90, e.g. ``(0, 90, 270)``)</span>
 <span class="sd">            to read at; works for any backend. Boxes come back in the original</span>
 <span class="sd">            image's pixels and duplicates across rotations are merged by box</span>

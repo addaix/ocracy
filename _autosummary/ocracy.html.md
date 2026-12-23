@@ -11,7 +11,7 @@ pricing, language coverage, and quirks. ocracy gives you:
    back no matter which backend ran:
    ```default
    import ocracy
-   result = ocracy.ocr("scan.png")          # default (first installed) backend
+   result = ocracy.ocr("scan.png")          # default (first installed local) backend
    print(result)                            # -> the recognized text
    result = ocracy.ocr("scan.png", backend="easyocr", languages=["en", "fr"])
    ```
@@ -465,11 +465,14 @@ A backend’s `BACKEND_CONFIG` without loading its adapter.
 
 Pick a sensible default backend id for a capability.
 
+Only **local** engines (`is_local` and not `is_remote` in their config) are
+considered; a remote service is used when it is named (`backend=...`).
+
 Strategy (OCR-tuned): prefer a backend explicitly flagged `default_for` the
 capability *and* available (or installed but lacking something else, such as a
 binary: its error says what); then any available backend
 for the capability; then — if `require_available` is False or nothing is
-installed — the first registered candidate (using it will raise a helpful
+installed — the first registered local candidate (using it will raise a helpful
 install error).
 
 * **Return type:**
@@ -549,7 +552,8 @@ Read text from an image with any backend, returning a normalized result.
 * **Parameters:**
   * **image** ([`Union`](https://docs.python.org/3/library/typing.html#typing.Union)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path), [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes), PILImage, NDArray]) – A path, `http(s)` URL, `bytes`, PIL image, or numpy array.
   * **backend** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Backend id (see [`list_backends()`](#ocracy.list_backends)). Defaults to the first
-    *installed* implemented backend (see [`get_default_backend()`](#ocracy.get_default_backend)).
+    *installed* local backend (see [`get_default_backend()`](#ocracy.get_default_backend)); a remote
+    service must be named.
   * **rotations** – Optional CCW angles (multiples of 90, e.g. `(0, 90, 270)`)
     to read at; works for any backend. Boxes come back in the original
     image’s pixels and duplicates across rotations are merged by box
