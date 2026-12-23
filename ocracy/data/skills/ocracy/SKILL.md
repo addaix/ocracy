@@ -25,7 +25,7 @@ switch engines.
 ```python
 import ocracy
 
-text = ocracy.read_text("scan.png")  # -> str, default (first installed) backend
+text = ocracy.read_text("scan.png")  # -> str, default (first installed local) backend
 result = ocracy.ocr("scan.png")  # -> OcrResult (text + structure)
 print(result)  # str(result) is the text
 ```
@@ -178,8 +178,8 @@ images. Concatenate `result.text` across pages.
 - **`ocracy.LEVELS` is the readiness ladder** (`all`, `implemented`, `set_up`,
   `tested`), not the granularity levels. The granularity tuple (`page`, `block`,
   `paragraph`, `line`, `word`, `char`) is `ocracy.base.LEVELS`.
-- The default backend is the first *installed* implemented one; pass `backend=`
-  to be explicit. With no local engine installed it can resolve to a **paid
-  remote** one — be explicit in anything that spends.
+- The default backend is the first *installed* **local** one; a remote service is
+  used only when named (`backend="mistral-ocr"`). With no local engine installed,
+  the error says how to install one.
 - Low accuracy on a noisy scan? Preprocess (deskew, increase DPI/contrast) or
   switch to a stronger backend (`paddleocr`, a cloud API, or a VLM).

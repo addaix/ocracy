@@ -202,19 +202,23 @@ def get_default_backend(
 ) -> str:
     """Pick a sensible default backend id for a capability.
 
+    Only **local** engines (``is_local`` in their config) are considered; a remote
+    service is used when it is named (``backend=...``).
+
     Strategy (OCR-tuned): prefer a backend explicitly flagged ``default_for`` the
     capability *and* available (or installed but lacking something else, such as a
     binary: its error says what); then any available backend
     for the capability; then — if ``require_available`` is False or nothing is
-    installed — the first registered candidate (using it will raise a helpful
+    installed — the first registered local candidate (using it will raise a helpful
     install error).
     """
     _discover_backends()
-    candidates = list_backends(capability)
+    candidates = [bid for bid in list_backends(capability) if _is_local(bid)]
     if not candidates:
         raise ValueError(
-            f"No backends implemented for capability {capability!r}. "
-            f"Install/implement one, e.g. pip install 'ocracy[tesseract]'."
+            f"No local backend implemented for capability {capability!r}. "
+            f"Install/implement one, e.g. pip install 'ocracy[tesseract]', "
+            f"or name a backend (backend=...)."
         )
 
     flagged = [
@@ -231,13 +235,18 @@ def get_default_backend(
             config = _registry[bid]["config"]
             if _is_importable(config) and not _passes_ready_check(config):
                 # Installed, but something else is missing: its own error says what.
-                # Another backend here could be a remote, paid one, chosen unasked.
                 return bid
         for bid in candidates:
             if _is_available(bid):
                 return bid
     # Fall back to a declared default, else the first candidate.
     return flagged[0] if flagged else candidates[0]
+
+
+def _is_local(backend_id: str) -> bool:
+    """Whether a backend runs on this machine; one that does not say so counts as not."""
+    config = _registry[backend_id]["config"]
+    return bool(config.get("is_local")) and not config.get("is_remote")
 
 
 def clear_registry() -> None:

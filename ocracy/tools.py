@@ -41,7 +41,7 @@ def read(
     """OCR an image and print the result.
 
     :param image: Path or http(s) URL to the image.
-    :param backend: Backend id (default: first installed). See ``ocracy backends``.
+    :param backend: Backend id (default: first installed local one). See ``ocracy backends``.
     :param languages: Comma-separated language codes, e.g. ``en,fr``.
     :param output: ``text`` (default), ``json`` (text + blocks), or ``markdown``.
     """
