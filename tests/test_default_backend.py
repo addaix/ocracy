@@ -1,5 +1,8 @@
 """The default backend is a local engine; a remote service is used when named."""
 
+import sys
+from types import SimpleNamespace
+
 import pytest
 
 import ocracy
@@ -25,20 +28,45 @@ def test_without_a_local_engine_the_default_is_the_one_to_install(monkeypatch, r
     assert registry.get_default_backend() == "tesseract"
 
 
-def test_a_named_remote_backend_is_used(monkeypatch):
-    class Adapter:
-        def read(self, image, **kwargs):
-            return "remote"
+class _Far:
+    """A remote adapter that notes what it is asked to read."""
 
-    config = {"id": "far", "is_remote": True, "capabilities": ["read"], "param_map": {}}
-    monkeypatch.setitem(registry._registry, "far", {"config": config, "adapter": Adapter()})
-    assert ocracy.services["far"].adapter.read(b"") == "remote"
-    assert registry.get_default_backend(require_available=False) == "tesseract"
+    def __init__(self):
+        self.asked = []
+
+    def read(self, image, **kwargs):
+        self.asked.append(image)
+        return SimpleNamespace(text="far")
+
+
+@pytest.fixture
+def far(monkeypatch):
+    """The only backend that can run here is a remote one."""
+    adapter = _Far()
+    config = {"id": "far", "is_remote": True, "param_map": {}}
+    monkeypatch.setitem(registry._registry, "far", {"config": config, "adapter": adapter})
+    monkeypatch.setattr(ocracy.services, "_handles", {})
+    monkeypatch.setattr(registry, "_is_importable", lambda c: c is config)
+    monkeypatch.setitem(sys.modules, "pytesseract", None)  # importing it fails
+    return adapter
+
+
+@pytest.mark.parametrize("backend", [None, ""])
+@pytest.mark.parametrize("read", [ocracy.ocr, ocracy.read_text])
+def test_reading_without_a_name_says_how_to_install_a_local_engine(far, read, backend):
+    with pytest.raises(ImportError, match=r"(?s)pip install .*tesseract.*name it: backend="):
+        read(b"an image", backend=backend)
+    assert far.asked == []
+
+
+def test_a_remote_backend_that_is_named_is_used(far):
+    assert ocracy.read_text(b"an image", backend="far") == "far"
+    assert far.asked == [b"an image"]
 
 
 @pytest.mark.parametrize("says", [{}, {"is_local": True, "is_remote": True}])
 def test_a_capability_with_no_local_engine_asks_for_a_name(monkeypatch, says):
     config = {"id": "far", "capabilities": ["fly"], **says}
     monkeypatch.setitem(registry._registry, "far", {"config": config, "adapter": None})
-    with pytest.raises(ValueError, match="name a backend"):
+    with pytest.raises(ValueError, match="name a backend.*: far"):
         registry.get_default_backend("fly", require_available=False)

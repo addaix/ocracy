@@ -9,7 +9,7 @@ pricing, language coverage, and quirks. ocracy gives you:
    back no matter which backend ran::
 
        import ocracy
-       result = ocracy.ocr("scan.png")          # default (first installed) backend
+       result = ocracy.ocr("scan.png")          # default (first installed local) backend
        print(result)                            # -> the recognized text
        result = ocracy.ocr("scan.png", backend="easyocr", languages=["en", "fr"])
 

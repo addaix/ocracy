@@ -34,7 +34,7 @@ def test_default_backend_resolves():
 def test_default_backend_prefers_an_available_flagged_backend(monkeypatch):
     candidates = registry.list_backends("read")
     assert "tesseract" in candidates and len(candidates) > 1
-    other = next(b for b in candidates if b != "tesseract")
+    other = next(b for b in candidates if b != "tesseract" and registry._is_local(b))
 
     # Flagged and importable: the flagged one wins, whatever else is installed.
     monkeypatch.setattr(registry, "_is_available", lambda bid: True)

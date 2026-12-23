@@ -59,7 +59,13 @@ class ServiceHandle:
 
     def read(self, image, **kwargs):
         """Read text from ``image`` with this backend. Returns an ``OcrResult``."""
-        return self.adapter.read(image, **kwargs)
+        adapter = self.adapter
+        try:
+            return adapter.read(image, **kwargs)
+        except ImportError as e:  # many adapters import their engine only here
+            if registry._is_importable(self.config):
+                raise
+            raise registry._missing_dependency(self._id, e) from e
 
     def __getattr__(self, name: str):
         """Proxy unknown attributes to the adapter (backend-specific methods)."""
