@@ -166,7 +166,9 @@ def _image_media_type(data: bytes) -> Optional[str]:
     """
     if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
         return "image/webp"
-    return next((t for m, t in _MEDIA_TYPE_OF_MAGIC.items() if data.startswith(m)), None)
+    return next(
+        (t for m, t in _MEDIA_TYPE_OF_MAGIC.items() if data.startswith(m)), None
+    )
 
 
 def _image_upload(image: ImageInput) -> Tuple[bytes, str]:
