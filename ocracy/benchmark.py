@@ -274,9 +274,11 @@ def _as_metrics(metric) -> Mapping[str, Metric]:
 
 def _split_backends(backends) -> list[str]:
     if backends is None:
+        from ocracy import registry
         from ocracy.install import available_backends
 
-        return available_backends()
+        remote = {b for b in registry.list_backends() if not registry._is_local(b)}
+        return [b for b in available_backends() if b not in remote]
     if isinstance(backends, str):
         return [b.strip() for b in backends.split(",") if b.strip()]
     return list(backends)
@@ -297,7 +299,8 @@ def benchmark(
         corpus: ``{image: reference text}``, or a folder with a ``truth.json``
             (see :func:`load_corpus`).
         backends: Backend ids (list, or comma-separated string). Default: every
-            implemented backend that is installed right now.
+            implemented **local** backend that is installed right now; a remote service
+            is scored when it is named.
         metric: A ``(reference, hypothesis) -> float`` callable (column ``score``) or a
             ``{column: callable}`` mapping. Default: :data:`DFLT_METRICS` (``cer``, ``wer``).
         read: ``(image, *, backend, **read_kwargs) -> OcrResult``; default :func:`ocracy.ocr`.
@@ -323,7 +326,8 @@ def benchmark(
     backend_ids = _split_backends(backends)
     if not backend_ids:
         raise ValueError(
-            "No backends to run: none is installed. Pass backends=[...] or see `ocracy doctor`."
+            "No backends to run: no local one is installed. "
+            "Pass backends=[...] or see `ocracy doctor`."
         )
     rows = []
     for backend in backend_ids:

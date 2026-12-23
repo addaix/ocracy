@@ -89,3 +89,33 @@ def test_an_installed_engine_keeps_its_own_import_error(monkeypatch):
     with pytest.raises(ImportError) as raised:
         ocracy.services["near"].read(b"an image")
     assert raised.value is error
+
+
+def _backends_scored(corpus, **kwargs):
+    asked = []
+
+    def read(image, *, backend, **kw):
+        asked.append(backend)
+        return SimpleNamespace(text="a")
+
+    ocracy.benchmark(corpus, read=read, **kwargs)
+    return asked
+
+
+def test_a_benchmark_scores_the_installed_local_backends(monkeypatch):
+    _available(monkeypatch, "rapidocr", "tesseract", *REMOTE)
+    assert _backends_scored({"a.png": "a"}) == ["rapidocr", "tesseract"]
+
+
+@pytest.mark.parametrize("remote", REMOTE)
+def test_a_benchmark_scores_a_remote_backend_that_is_named(monkeypatch, remote):
+    _available(monkeypatch, "rapidocr", remote)
+    assert _backends_scored({"a.png": "a"}, backends=[remote]) == [remote]
+
+
+def test_a_benchmark_without_a_local_backend_says_so(monkeypatch, far):
+    with pytest.raises(ValueError, match="no local one is installed"):
+        ocracy.benchmark({"a.png": "a"})
+    assert far.asked == []
+    (row,) = ocracy.benchmark({"a.png": "a"}, "far")
+    assert row["backend"] == "far"

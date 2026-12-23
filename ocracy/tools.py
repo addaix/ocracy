@@ -256,7 +256,7 @@ def benchmark(
     """Score backends on a labelled corpus (CER, WER, seconds per page).
 
     :param corpus: A folder holding ``truth.json`` ({image file name: reference text}), or that JSON file.
-    :param backends: Comma-separated backend ids (default: every installed one).
+    :param backends: Comma-separated backend ids (default: every installed local one).
     :param languages: Comma-separated language codes passed to every backend.
     :param output: ``table`` (per-backend means, default) or ``json`` (one row per backend and image).
     """
