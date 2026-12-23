@@ -99,8 +99,16 @@ def test_of_several_pages_the_first_is_sent_with_a_warning(monkeypatch):
     assert PIL_Image.open(io.BytesIO(data)).getpixel((0, 0)) == 10
 
 
-def test_sixteen_bit_pixels_are_kept(monkeypatch):
+@pytest.mark.filterwarnings("error::DeprecationWarning")
+@pytest.mark.parametrize("mode", ["I;16", "I;16B", "I"])
+def test_sixteen_bit_pixels_are_kept(monkeypatch, mode):
     buffer = io.BytesIO()
-    PIL_Image.new("I;16", (4, 3), 40_000).save(buffer, format="TIFF")
+    PIL_Image.new("I", (4, 3), 40_000).convert(mode).save(buffer, format="TIFF")
     _, data = _sent_by_claude(monkeypatch, buffer.getvalue())
     assert PIL_Image.open(io.BytesIO(data)).getpixel((0, 0)) == 40_000
+
+
+def test_without_pillow_other_bytes_are_sent_as_before(monkeypatch):
+    monkeypatch.setitem(sys.modules, "PIL", None)
+    data = b"%PDF-1.7 ..."
+    assert _sent_by_claude(monkeypatch, data) == ("image/png", data)

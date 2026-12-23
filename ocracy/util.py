@@ -155,7 +155,7 @@ _MEDIA_TYPE_OF_MAGIC = {
     b"GIF89a": "image/gif",
 }
 #: What Pillow can write as PNG; other modes (CMYK, YCbCr...) are converted first.
-_PNG_MODES = frozenset({"1", "L", "LA", "P", "RGB", "RGBA", "I"})
+_PNG_MODES = frozenset({"1", "L", "LA", "P", "RGB", "RGBA", "I;16"})
 
 
 def _image_media_type(data: bytes) -> Optional[str]:
@@ -173,9 +173,10 @@ def _image_upload(image: ImageInput) -> Tuple[bytes, str]:
     """``(data, media type)`` of an image to send to a vision service.
 
     The bytes of a PNG, JPEG, GIF or WebP are sent as they are; those of another image
-    (TIFF, BMP...) are encoded as PNG, which needs Pillow; of several pages, the first
-    is sent, with a warning. What Pillow can't identify, or what a PNG can't hold (pixels
-    that are floats), is sent as before, called a PNG: the service says what is wrong.
+    (TIFF, BMP...) are encoded as PNG; of several pages, the first is sent, with a
+    warning. Without Pillow, or if it can't identify them, or if a PNG can't hold them
+    (pixels that are floats), they are sent as before, called a PNG: the service says
+    what is wrong.
     """
     data = load_image_bytes(image)
     media_type = _image_media_type(data)
@@ -183,14 +184,14 @@ def _image_upload(image: ImageInput) -> Tuple[bytes, str]:
         return data, media_type
     try:
         pil = to_pil(data)
-    except OSError:
+    except (ImportError, OSError):
         return data, "image/png"
     if pil.mode == "F":
         return data, "image/png"
     if (n_pages := getattr(pil, "n_frames", 1)) > 1:
         warnings.warn(f"Only the first of the {n_pages} pages is read", stacklevel=2)
-    if pil.mode.startswith("I;16"):
-        pil = pil.convert("I")  # 16 bits, which "RGB" would clip
+    if pil.mode.startswith("I"):  # integers, in one of the byte orders
+        pil = pil.convert("I").convert("I;16")  # what a PNG holds; "RGB" has 8 bits
     elif pil.mode not in _PNG_MODES:
         pil = pil.convert("RGB")
     return load_image_bytes(pil), "image/png"
