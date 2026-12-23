@@ -1,4 +1,4 @@
-> built 2026-12-23 15:54 UTC from 6e34441 (main) · ocracy 0.1.31. Details: build_info.json
+> built 2026-12-23 16:01 UTC from 0abade9 (main) · ocracy 0.1.32. Details: build_info.json
 
 # index.html.md
 
@@ -4577,16 +4577,18 @@ This site publishes the same documentation in forms that fit an agent’s contex
 
 # About this build
 
-This documentation was built on **2026-12-23 15:54 UTC** from commit 6e34441 on branch main, for **ocracy 0.1.31** (from pyproject.toml).
+This documentation was built on **2026-12-23 16:01 UTC** from commit 0abade9 on branch main, for **ocracy 0.1.32** (from pyproject.toml).
 
-#### NOTE
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+#### WARNING
+The documentation and the package may be misaligned:
+
+- The documented version (0.1.32) is behind the latest release on PyPI (0.1.33): `pip install ocracy` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 6e34441b2a5c9e4a17f99c43d363ee2d84b01eb5 |
+| Commit              | 0abade98b082620e45755b05e5fbdb99b6c7830d |
 | Branch              | main                                     |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -4597,9 +4599,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | addaix/ocracy                                                                 |
-| Run          | 51374261650                                                                   |
+| Run          | 51375765673                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 6e34441b2a5c9e4a17f99c43d363ee2d84b01eb5 (in the history of the built commit) |
+| Event commit | 0abade98b082620e45755b05e5fbdb99b6c7830d (in the history of the built commit) |
 
 ## Tools
 
@@ -4624,13 +4626,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.1.31, the same as the documented version.
+Latest release: 0.1.33, newer than the documented version (0.1.32).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/addaix/ocracy && cd ocracy
-git checkout 6e34441b2a5c9e4a17f99c43d363ee2d84b01eb5
+git checkout 0abade98b082620e45755b05e5fbdb99b6c7830d
 pip install "epythet==0.2.28"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
