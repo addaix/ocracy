@@ -146,6 +146,48 @@ def load_image_bytes(image: ImageInput, *, fmt: str = "PNG") -> bytes:
     return buf.getvalue()
 
 
+#: First bytes -> media type, of the formats that the vision services read.
+_MEDIA_TYPE_OF_MAGIC = {
+    b"\x89PNG\r\n\x1a\n": "image/png",
+    b"\xff\xd8\xff": "image/jpeg",
+    b"GIF87a": "image/gif",
+    b"GIF89a": "image/gif",
+}
+#: What Pillow can write as PNG; other modes (CMYK, YCbCr...) are converted first.
+_PNG_MODES = frozenset({"1", "L", "LA", "P", "RGB", "RGBA", "I", "I;16"})
+
+
+def _image_media_type(data: bytes) -> Optional[str]:
+    """The media type of encoded image bytes, or None if the services don't read it.
+
+    >>> _image_media_type(b"\\xff\\xd8\\xff\\xe0...")
+    'image/jpeg'
+    """
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    return next((t for m, t in _MEDIA_TYPE_OF_MAGIC.items() if data.startswith(m)), None)
+
+
+def _image_upload(image: ImageInput) -> Tuple[bytes, str]:
+    """``(data, media type)`` of an image to send to a vision service.
+
+    The bytes of a PNG, JPEG, GIF or WebP are sent as they are; those of another image
+    (TIFF, BMP...) are encoded as PNG. What Pillow can't identify is sent as before,
+    called a PNG, and it is for the service to say what is wrong with it.
+    """
+    data = load_image_bytes(image)
+    media_type = _image_media_type(data)
+    if media_type:
+        return data, media_type
+    try:
+        pil = to_pil(data)
+    except OSError:
+        return data, "image/png"
+    if pil.mode not in _PNG_MODES:
+        pil = pil.convert("RGB")
+    return load_image_bytes(pil), "image/png"
+
+
 def ensure_file_path(image: ImageInput, *, suffix: str = ".png") -> Tuple[str, bool]:
     """Return ``(path, is_temp)`` for any supported input.
 

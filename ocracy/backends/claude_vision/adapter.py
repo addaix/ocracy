@@ -34,9 +34,9 @@ class Adapter(BaseOcrAdapter):
 
         import anthropic
 
-        from ocracy.util import load_image_bytes
+        from ocracy.util import _image_upload
 
-        data = load_image_bytes(image, fmt="PNG")
+        data, media_type = _image_upload(image)
         b64 = base64.standard_b64encode(data).decode("utf-8")
 
         client = anthropic.Anthropic(api_key=api_key)
@@ -51,7 +51,7 @@ class Adapter(BaseOcrAdapter):
                             "type": "image",
                             "source": {
                                 "type": "base64",
-                                "media_type": "image/png",
+                                "media_type": media_type,
                                 "data": b64,
                             },
                         },
