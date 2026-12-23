@@ -223,10 +223,18 @@ def get_default_backend(
     ]
 
     if require_available:
-        for pool in (flagged, candidates):
-            for bid in pool:
-                if _is_available(bid):
-                    return bid
+        for bid in flagged:
+            if _is_available(bid):
+                return bid
+        for bid in flagged:
+            config = _registry[bid]["config"]
+            if _is_importable(config) and not _passes_ready_check(config):
+                # Installed, but something else is missing: its own error says what.
+                # Another backend here could be a remote, paid one, chosen unasked.
+                return bid
+        for bid in candidates:
+            if _is_available(bid):
+                return bid
     # Fall back to a declared default, else the first candidate.
     return flagged[0] if flagged else candidates[0]
 

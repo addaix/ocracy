@@ -31,6 +31,14 @@ def test_the_binary_pytesseract_is_told_to_use_counts(fake_pytesseract):
     assert ocracy.check("tesseract") and ocracy.is_set_up("tesseract")
 
 
+def test_without_its_binary_the_default_does_not_move_to_a_remote(
+    monkeypatch, fake_pytesseract
+):
+    monkeypatch.setitem(sys.modules, "openai", SimpleNamespace())
+    monkeypatch.setitem(sys.modules, "boto3", SimpleNamespace())
+    assert registry.get_default_backend("read") == "tesseract"
+
+
 def test_a_ready_check_that_raises_means_not_ready(monkeypatch):
     def fails():
         raise OSError("no")
